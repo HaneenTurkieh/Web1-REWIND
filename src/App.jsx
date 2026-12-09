@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+//import heroImg from './assets/hero.png'
+//import reactLogo from './assets/react.svg'
+//import viteLogo from './assets/vite.svg'
+import Page7 from './pages/chapter-03/Page7.jsx'
 
 
 function App() {
@@ -9,7 +10,9 @@ function App() {
 
   return (
     <>
-      <section id="center">
+    <Page7 />
+
+    {/* <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
@@ -115,6 +118,8 @@ function App() {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
+      */}
+
     </>
   )
 }
