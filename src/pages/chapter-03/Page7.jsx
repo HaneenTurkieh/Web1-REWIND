@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import Page7Intro from '../../components/chapter-03/Page7Intro.jsx';
 import InstructionComparison from '../../components/chapter-03/InstructionComparison.jsx';
-
+import PunchedTape from '../../components/chapter-03/PunchedTape.jsx';
+import Page7Ending from '../../components/chapter-03/Page7Ending.jsx';
 
 function Page7() {
 
@@ -21,6 +22,8 @@ function Page7() {
     <>
         <Page7Intro page={page} />
         <InstructionComparison page={page} />
+        <PunchedTape page={page} />
+        <Page7Ending page={page} />
     </>
     );
   }

@@ -21,6 +21,15 @@ const InstructionComparison = ({ page }) => {
           <span className="w-[20%] font-mono font-bold">{instruction.assembly}</span>
           <span className="w-[30%] text-sm">{instruction.meaning}</span>
         </div>))}
+        <div className="flex flex-col md:flex-row justify-between mt-12">
+            <div className="w-full md:w-[60%] md:pr-8">
+                <p className="text-lg leading-relaxed">{page.comparisonDescription}</p>
+            </div> 
+            <div className="w-full md:w-[40%] bg-gray-200 p-5 mt-6 md:mt-0">
+                <h3 className="text-blue-700 font-mono font-bold text-sm mb-3">{page.assemblerTitle}</h3>
+                <p className="text-sm leading-relaxed">{page.assemblerDescription}</p>
+            </div>
+        </div>
 
     </section>
     );
