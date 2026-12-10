@@ -1,1 +1,18 @@
 @import "tailwindcss";
+/* Chapter 05 theme: very dark navy, subtle purple, small glowing accents */
+@theme {
+  --color-ink: #070b1a;
+  --color-panel: #101733;
+  --color-panel-soft: #171f42;
+  --color-line: #2b3560;
+  --color-snow: #eef0ff;
+  --color-mist: #a9b1d6;
+  --color-violet: #9d8cff;
+  --color-glow: #7be0ff;
+  --color-alert: #ff8a8a;
+
+  --font-display: "Archivo Narrow", sans-serif;
+  --font-accent: "EB Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "Space Mono", monospace;
+}
