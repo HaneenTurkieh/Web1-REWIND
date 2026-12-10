@@ -8,7 +8,7 @@ function Page8() {
     const [page, setPage] = useState({});
 
     const fetchData = async () => {
-        const response = await fetch("https://6b074b9758419b87a4381ec0.mockapi.io/api/v1/page8/1");
+        const response = await fetch("https://6b074b9758419b87a4381ec0.mockapi.io/api/v1/chapter3/2");
         const data = await response.json();
         setPage(data);
     }
