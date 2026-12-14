@@ -52,7 +52,7 @@ function MachinesThatLearn() {
 
       {/* Rules versus examples */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-panel rounded-lg p-6">
+        <div className="bg-panel rounded-2xl shadow-sm p-6">
           <p className="font-label text-xs font-bold tracking-widest">
             PARADIGM A: RULES
           </p>
@@ -75,7 +75,7 @@ function MachinesThatLearn() {
           </div>
         </div>
 
-        <div className="bg-panel rounded-lg p-6">
+        <div className="bg-panel rounded-2xl shadow-sm p-6">
           <p className="font-label text-xs font-bold tracking-widest">
             PARADIGM B: PATTERNS
           </p>
@@ -121,7 +121,7 @@ function MachinesThatLearn() {
               onClick={() => setActiveStage(stage.id)}
               aria-pressed={activeStage === stage.id}
               className={
-                "flex-1 text-left rounded-lg border-2 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet " +
+                "flex-1 text-left rounded-2xl border-2 p-4 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet " +
                 (activeStage === stage.id
                   ? "border-violet bg-panel-soft text-snow"
                   : "border-line bg-panel text-mist hover:text-snow")
@@ -178,7 +178,7 @@ function MachinesThatLearn() {
           </StagePanel>
         </div>
 
-        <div className="mt-6 bg-panel rounded-lg p-6" aria-live="polite">
+        <div className="mt-6 bg-panel rounded-2xl shadow-sm p-6" aria-live="polite">
           <p className="font-label text-xs font-bold tracking-widest text-violet">
             {currentStage.title}
           </p>
@@ -191,7 +191,7 @@ function MachinesThatLearn() {
         <SectionLabel text="Where you meet it every day" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {everydayUses.map((use) => (
-            <div key={use.id} className="bg-panel rounded-lg p-6">
+            <div key={use.id} className="bg-panel rounded-2xl shadow-sm p-6">
               <p className="font-display font-bold text-2xl uppercase break-words">
                 {use.name}
               </p>

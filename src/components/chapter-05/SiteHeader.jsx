@@ -11,7 +11,7 @@ function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-ink border-b border-line">
+    <header className="sticky top-0 z-50 bg-white border-b border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
         <Link
           to={PATHS.journeyMap}
@@ -38,7 +38,7 @@ function SiteHeader() {
           onClick={toggleMenu}
           aria-expanded={menuOpen}
           aria-label="Open the menu"
-          className="md:hidden font-label text-xs tracking-widest text-snow border border-line px-3 py-2 rounded focus-visible:outline-2 focus-visible:outline-violet"
+          className="md:hidden font-label text-xs tracking-widest text-snow border border-line px-4 py-2 rounded-full focus-visible:outline-2 focus-visible:outline-violet"
         >
           {menuOpen ? "CLOSE" : "MENU"}
         </button>

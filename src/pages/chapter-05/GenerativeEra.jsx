@@ -45,7 +45,7 @@ function GenerativeEra() {
         <SectionLabel text="From deep learning to generative AI" />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {steps.map((step) => (
-            <article key={step.id} className="bg-panel rounded-lg p-6">
+            <article key={step.id} className="bg-panel rounded-2xl shadow-sm p-6">
               <p className="font-display font-bold text-6xl text-violet leading-none">
                 {step.tag}
               </p>
@@ -62,7 +62,7 @@ function GenerativeEra() {
       <section className="mt-24">
         <SectionLabel text="Strengths and limits" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-panel rounded-lg p-6">
+          <div className="bg-panel rounded-2xl shadow-sm p-6">
             <h2 className="font-label text-sm font-bold tracking-widest text-violet">
               WHAT IT CAN HELP WITH
             </h2>
@@ -78,7 +78,7 @@ function GenerativeEra() {
             </ul>
           </div>
 
-          <div className="bg-panel rounded-lg p-6">
+          <div className="bg-panel rounded-2xl shadow-sm p-6">
             <h2 className="font-label text-sm font-bold tracking-widest text-alert">
               WHERE IT FALLS SHORT
             </h2>
@@ -128,7 +128,7 @@ function GenerativeEra() {
       </section>
 
       {/* Closing of REWIND */}
-      <section className="mt-24 bg-panel rounded-lg px-6 py-16 sm:px-10 text-center">
+      <section className="mt-24 bg-panel rounded-2xl shadow-sm px-6 py-16 sm:px-10 text-center">
         <p className="font-label text-xs tracking-widest text-mist">
           END OF THE JOURNEY
         </p>

@@ -39,7 +39,7 @@ function NeuralNetSketch() {
           y1={line.y1}
           x2={line.x2}
           y2={line.y2}
-          stroke="#9d8cff"
+          stroke="#0b3fb0"
           strokeOpacity="0.5"
           strokeWidth="1"
         />
@@ -52,8 +52,8 @@ function NeuralNetSketch() {
             cx={columnX[layerIndex]}
             cy={getY(nodeIndex, count)}
             r="7"
-            fill="#070b1a"
-            stroke="#eef0ff"
+            fill="#ffffff"
+            stroke="#0b3fb0"
             strokeWidth="1.5"
           />
         ))

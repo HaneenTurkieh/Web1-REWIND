@@ -14,7 +14,7 @@ function TimelineCard({ year, tag, text, note, accent = false }) {
         {tag}
       </span>
       <p className="text-lg text-snow">{text}</p>
-      <p className="bg-panel p-4 rounded-lg text-mist">{note}</p>
+      <p className="bg-panel p-4 rounded-2xl shadow-sm text-mist">{note}</p>
     </article>
   );
 }

@@ -5,7 +5,7 @@ function BigLink({ to, text }) {
   return (
     <Link
       to={to}
-      className="inline-flex items-center gap-4 bg-violet text-ink font-label text-sm font-bold tracking-widest px-6 py-4 rounded-lg hover:bg-snow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow"
+      className="inline-flex items-center gap-4 bg-violet text-ink font-label text-sm font-bold tracking-widest px-8 py-4 rounded-full hover:bg-snow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-snow"
     >
       <span>{text}</span>
       <span>&rarr;</span>

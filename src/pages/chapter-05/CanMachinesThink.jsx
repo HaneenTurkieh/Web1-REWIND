@@ -57,7 +57,7 @@ function CanMachinesThink() {
       </section>
 
       {/* Chapter introduction (text from the team leader) */}
-      <section className="bg-panel rounded-lg p-6 sm:p-10">
+      <section className="bg-panel rounded-2xl shadow-sm p-6 sm:p-10">
         <p className="font-label text-xs tracking-widest text-violet">
           CHAPTER 05 - THE INTELLIGENT ERA
         </p>
@@ -85,7 +85,7 @@ function CanMachinesThink() {
       </section>
 
       {/* The first idea: rules */}
-      <section className="mt-24 bg-panel rounded-lg p-6 sm:p-10">
+      <section className="mt-24 bg-panel rounded-2xl shadow-sm p-6 sm:p-10">
         <p className="inline-block bg-panel-soft px-3 py-1 rounded-full font-label text-xs text-mist">
           ILLUSTRATIVE EXAMPLE
         </p>

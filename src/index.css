@@ -1,15 +1,15 @@
 @import "tailwindcss";
-/* Chapter 05 theme: very dark navy, subtle purple, small glowing accents */
+/* Chapter 05 theme: light sky blue, deep navy text, royal blue accent, white cards */
 @theme {
-  --color-ink: #070b1a;
-  --color-panel: #101733;
-  --color-panel-soft: #171f42;
-  --color-line: #2b3560;
-  --color-snow: #eef0ff;
-  --color-mist: #a9b1d6;
-  --color-violet: #9d8cff;
-  --color-glow: #7be0ff;
-  --color-alert: #ff8a8a;
+  --color-ink: #eaf6ff;
+  --color-panel: #ffffff;
+  --color-panel-soft: #dbeeff;
+  --color-line: #c3dcf5;
+  --color-snow: #0b2a5b;
+  --color-mist: #4a5f86;
+  --color-violet: #0b3fb0;
+  --color-glow: #1d7fd1;
+  --color-alert: #c0392b;
 
   --font-display: "Archivo Narrow", sans-serif;
   --font-accent: "EB Garamond", serif;
