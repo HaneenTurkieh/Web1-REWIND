@@ -1,9 +1,8 @@
-
 import ChapterCards from "./ChapterCards.jsx";
 
 function Page12() {
     return (
-        <div className="min-h-screen bg-[#E8EAE5] text-black p-6">
+        <div className="min-h-screen bg-[#E8EAE5] text-black p-4 md:p-6">
 
             <div className="max-w-6xl mx-auto">
 
@@ -16,7 +15,7 @@ function Page12() {
                     THE CONNECTED WORLD / MOBILE ERA
                 </p>
 
-                <h1 className="text-4xl font-bold mt-4 mb-6">
+                <h1 className="text-3xl md:text-4xl font-bold mt-4 mb-6">
                     THE WORLD IN YOUR POCKET.
                 </h1>
 
@@ -26,13 +25,13 @@ function Page12() {
                     learn and access information.
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
 
                     <div>
                         <img
                             src="https://upload.wikimedia.org/wikipedia/commons/d/dc/IPhone.jpg"
                             alt="Original iPhone 2007"
-                            className="w-full h-80 object-contain bg-[#D2D6D7] rounded-2xl"
+                            className="w-full h-56 md:h-80 object-contain bg-[#D2D6D7] rounded-2xl"
                         />
 
                         <p className="text-sm text-gray-600 mt-2">
@@ -58,7 +57,7 @@ function Page12() {
                     </div>
 
                     <div>
-                        <h2 className="text-2xl font-bold mb-4">
+                        <h2 className="text-xl md:text-2xl font-bold mb-4">
                             Computing Goes Mobile
                         </h2>
 
@@ -104,17 +103,15 @@ function Page12() {
 
                 </div>
 
-
-
                 <ChapterCards />
 
-                <div className="bg-black text-white rounded-2xl p-8 mt-10">
+                <div className="bg-black text-white rounded-2xl p-5 md:p-8 mt-10">
 
                     <p className="text-sm text-gray-400 mb-3">
                         THE NEXT CHAPTER
                     </p>
 
-                    <h2 className="text-3xl font-bold mb-4">
+                    <h2 className="text-2xl md:text-3xl font-bold mb-4">
                         THE WORLD WAS CONNECTED.
                     </h2>
 

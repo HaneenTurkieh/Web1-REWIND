@@ -1,6 +1,6 @@
 function Page10() {
     return (
-        <div className="min-h-screen bg-[#E8EAE5] text-black p-6">
+        <div className="min-h-screen bg-[#E8EAE5] text-black p-4 md:p-6">
 
             <div className="max-w-6xl mx-auto">
 
@@ -13,7 +13,7 @@ function Page10() {
                     THE CONNECTED WORLD / 1970s–1980s
                 </p>
 
-                <h1 className="text-4xl font-bold mt-4 mb-6">
+                <h1 className="text-3xl md:text-4xl font-bold mt-4 mb-6">
                     THE PERSONAL COMPUTER ERA.
                 </h1>
 
@@ -24,16 +24,14 @@ function Page10() {
                     became part of everyday life.
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
 
                     <div>
-                       
-                            <img
-                             src="https://upload.wikimedia.org/wikipedia/commons/0/05/Macintosh_128k_computer%2C_January_1984%2C_by_Bernard_Gotfryd_-_%28cropped_to_remove_individual%29.jpg"
-                             alt="Apple Macintosh 1984"
-                               className="w-full h-80 object-cover rounded-2xl"
-                            />
-                       
+                        <img
+                            src="https://upload.wikimedia.org/wikipedia/commons/0/05/Macintosh_128k_computer%2C_January_1984%2C_by_Bernard_Gotfryd_-_%28cropped_to_remove_individual%29.jpg"
+                            alt="Apple Macintosh 1984"
+                            className="w-full h-56 md:h-80 object-cover rounded-2xl"
+                        />
 
                         <p className="text-sm text-gray-600 mt-2">
                             APPLE MACINTOSH / 1984
@@ -41,7 +39,7 @@ function Page10() {
                     </div>
 
                     <div>
-                        <h2 className="text-2xl font-bold mb-4">
+                        <h2 className="text-xl md:text-2xl font-bold mb-4">
                             From laboratories to everyday life.
                         </h2>
 
