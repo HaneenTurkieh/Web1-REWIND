@@ -1,3 +1,6 @@
+
+import ChapterCards from "./ChapterCards.jsx";
+
 function Page12() {
     return (
         <div className="min-h-screen bg-[#E8EAE5] text-black p-6">
@@ -100,6 +103,10 @@ function Page12() {
                     </div>
 
                 </div>
+
+
+
+                <ChapterCards />
 
                 <div className="bg-black text-white rounded-2xl p-8 mt-10">
 
