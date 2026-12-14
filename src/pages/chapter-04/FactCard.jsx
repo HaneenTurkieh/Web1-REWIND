@@ -1,12 +1,8 @@
-import { useState } from "react";
+import useToggle from "./useToggle.js";
 
 function FactCard({ title, image, fact, credit, source, license }) {
 
-    const [showFact, setShowFact] = useState(false);
-
-    function handleClick() {
-        setShowFact(!showFact);
-    }
+    const { showFact, handleClick } = useToggle();
 
     return (
         <div className="bg-[#D2D6D7] rounded-2xl p-3">
