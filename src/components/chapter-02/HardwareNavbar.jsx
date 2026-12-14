@@ -1,21 +1,32 @@
+import { Link } from 'react-router'
+
 function HardwareNavbar() {
-  return (
-    <header>
+    function scrollToTop() {
+        window.scrollTo(0, 0)
+    }
+
+    return (
+        <header>
             <nav className="nav-header">
-                <a href="../index.html" id="logo">REWIND</a>
+                <Link to="/" id="logo" onClick={scrollToTop}>REWIND</Link>
 
                 <div className="ref">
-                <a href="hardware-evolution.html" >HOME</a> {/*must change references*/}
-                <a href="software-evolution.html" className="active" >JOURNEY</a>
-                <a href="hardware-evolution.html" >CHAPTERS</a>
-                <a href="software-evolution.html" >SOURCES</a>
+                    <Link to="/" onClick={scrollToTop}>HOME</Link>
+                    <Link to="/chapter-02/hardware-evolution" className="active" onClick={scrollToTop}>
+                        JOURNEY
+                    </Link>
+                    <Link to="/chapter-02/hardware-evolution" onClick={scrollToTop}>
+                        CHAPTERS
+                    </Link>
+                    {/* Placeholder until the whole team's Sources page is merged. */}
+                    <span style={{ color: '#202527' }}>SOURCES</span>
                 </div>
 
-                <a href="software-evolution.html" id="lang" >EN/AR</a>
-
+                {/* Language switch will be connected during team integration. */}
+                <span id="lang">EN/AR</span>
             </nav>
         </header>
-  )
+    )
 }
 
 export default HardwareNavbar

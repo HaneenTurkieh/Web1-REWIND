@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router'
 
 function HardwareClosing() {
@@ -49,6 +48,7 @@ function HardwareClosing() {
                     <Link
                         className="closing-button"
                         to="/chapter-02/microprocessor"
+                        onClick={() => window.scrollTo(0, 0)}
                     >
                         A COMPUTER ON A CHIP →
                     </Link>

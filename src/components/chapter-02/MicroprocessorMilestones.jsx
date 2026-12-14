@@ -79,7 +79,7 @@ function MicroprocessorMilestones() {
                             vehicles, machines, and the objects surrounding us.
                         </p>
                     </div>
-                    <Link to="/chapter-02/embedded-systems" className="mp-next-button">
+                    <Link to="/chapter-02/embedded-systems" onClick={() => window.scrollTo(0, 0)} className="mp-next-button">
                         DISCOVER THE INVISIBLE COMPUTER →
                     </Link>
                 </div>

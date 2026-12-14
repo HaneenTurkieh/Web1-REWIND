@@ -422,7 +422,9 @@
     width: 100%;
     height: 206px;
     display: block;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(0.87) contrast(1.04);
     background: #ECEDE9;
 }
 
@@ -660,14 +662,4 @@
         white-space: normal;
         flex-shrink: 1;
     }
-}
-
-
-
-/* Keep POSSIBILITIES on one line */
-.mp-page .mp-history-intro h2 span {
-    display: block;
-    white-space: nowrap;
-    font-size: 0.72em;
-    letter-spacing: -2px;
 }
