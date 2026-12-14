@@ -5,7 +5,7 @@ function ImageSlot({ src = "", alt, caption, credit, hint }) {
   return (
     <figure className="w-full">
       {src ? (
-        <img src={src} alt={alt} className="w-full h-auto rounded-lg" />
+        <img src={src} alt={alt} className="w-full max-h-[32rem] object-cover object-top rounded-lg" />
       ) : (
         <div className="w-full h-64 rounded-lg border-2 border-dashed border-line flex items-center justify-center text-center p-4 font-label text-xs text-mist">
           IMAGE TO ADD: {hint}

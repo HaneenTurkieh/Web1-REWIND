@@ -47,9 +47,11 @@ function CanMachinesThink() {
           </div>
 
           <ImageSlot
-            alt="Portrait of Alan Turing"
-            caption="Alan Turing (1912-1954)."
-            hint="a licensed portrait of Alan Turing, saved as public/ch05/turing.jpg"
+            src="/images/turing.jpg"
+            alt="Photograph of Alan Turing at the age of 16"
+            caption="Alan Turing (1912-1954) at the age of 16."
+            credit="possibly Arthur Reginald Chaffin, public domain, via Wikimedia Commons"
+            hint="a licensed portrait of Alan Turing"
           />
         </div>
       </section>
