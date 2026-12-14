@@ -1,4 +1,4 @@
-import useToggle from "./useToggle.js";
+import useToggle from "../hooks/useToggle.js";
 
 function FactCard({ title, image, fact, credit, source, license }) {
 

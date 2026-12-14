@@ -1,4 +1,4 @@
-import ChapterCards from "./ChapterCards.jsx";
+import ChapterCards from "./components/ChapterCards.jsx";
 
 function Page12() {
     return (
