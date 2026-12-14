@@ -1,20 +1,37 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import ChapterLayout from "../../components/chapter-05/ChapterLayout.jsx";
 import SectionLabel from "../../components/chapter-05/SectionLabel.jsx";
 import SourcesStrip from "../../components/chapter-05/SourcesStrip.jsx";
 import usePageTitle from "../../hooks/chapter-05/usePageTitle.js";
 import { PATHS } from "../../config.js";
-import {
-  steps,
-  strengths,
-  limits,
-  openQuestions,
-  closingText,
-  sources,
-} from "../../data/chapter-05/page15Data.js";
+
+const API_URL =
+  "https://6b07db9358419b87a438af78.mockapi.io/api/v1/artifacts2?chapterId=5";
+const PAGE = "15";
 
 function GenerativeEra() {
   usePageTitle("The Generative Era");
+
+  const [items, setItems] = useState([]);
+
+  // get the data of this page from the mock API
+  useEffect(() => {
+    fetch(API_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error("Wrong URL: " + res.status);
+        return res.json();
+      })
+      .then((data) => setItems(data.filter((i) => String(i.pageId) === PAGE)))
+      .catch((err) => console.log(err));
+  }, []);
+
+  const steps = items.filter((i) => i.type === "step");
+  const strengths = items.filter((i) => i.type === "strength");
+  const limits = items.filter((i) => i.type === "limit");
+  const openQuestions = items.filter((i) => i.type === "question");
+  const closing = items.find((i) => i.type === "closing");
+  const sources = items.filter((i) => i.type === "source");
 
   return (
     <ChapterLayout
@@ -68,11 +85,11 @@ function GenerativeEra() {
             </h2>
             <ul className="mt-4 flex flex-col gap-3">
               {strengths.map((item, index) => (
-                <li key={item} className="flex gap-4">
+                <li key={item.id} className="flex gap-4">
                   <span className="font-label text-xs text-mist pt-1">
                     0{index + 1}
                   </span>
-                  <span>{item}</span>
+                  <span>{item.text}</span>
                 </li>
               ))}
             </ul>
@@ -84,11 +101,11 @@ function GenerativeEra() {
             </h2>
             <ul className="mt-4 flex flex-col gap-3">
               {limits.map((item, index) => (
-                <li key={item} className="flex gap-4">
+                <li key={item.id} className="flex gap-4">
                   <span className="font-label text-xs text-mist pt-1">
                     0{index + 1}
                   </span>
-                  <span>{item}</span>
+                  <span>{item.text}</span>
                 </li>
               ))}
             </ul>
@@ -133,7 +150,7 @@ function GenerativeEra() {
           END OF THE JOURNEY
         </p>
         <p className="mt-6 mx-auto max-w-3xl font-accent italic text-3xl sm:text-5xl leading-snug">
-          {closingText}
+          {closing?.text}
         </p>
         <Link
           to={PATHS.journeyMap}
@@ -143,7 +160,7 @@ function GenerativeEra() {
         </Link>
       </section>
 
-      <SourcesStrip sources={sources} />
+      <SourcesStrip sources={sources.map((s) => s.text)} />
     </ChapterLayout>
   );
 }

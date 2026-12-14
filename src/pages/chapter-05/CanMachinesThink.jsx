@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import ChapterLayout from "../../components/chapter-05/ChapterLayout.jsx";
 import SectionLabel from "../../components/chapter-05/SectionLabel.jsx";
 import ImageSlot from "../../components/chapter-05/ImageSlot.jsx";
@@ -6,10 +7,35 @@ import BigLink from "../../components/chapter-05/BigLink.jsx";
 import SourcesStrip from "../../components/chapter-05/SourcesStrip.jsx";
 import usePageTitle from "../../hooks/chapter-05/usePageTitle.js";
 import { PATHS } from "../../config.js";
-import { chapterIntro, timeline, ruleLines, sources } from "../../data/chapter-05/page13Data.js";
+
+const API_URL =
+  "https://6b07db9358419b87a438af78.mockapi.io/api/v1/artifacts2?chapterId=5";
+const PAGE = "13";
 
 function CanMachinesThink() {
   usePageTitle("Can Machines Think?");
+
+  const [items, setItems] = useState([]);
+
+  // get the data of this page from the mock API
+  useEffect(() => {
+    fetch(API_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error("Wrong URL: " + res.status);
+        return res.json();
+      })
+      .then((data) => setItems(data.filter((i) => String(i.pageId) === PAGE)))
+      .catch((err) => console.log(err));
+  }, []);
+
+  const intros = items.filter((i) => i.type === "intro");
+  const question = intros.find((i) => i.id.includes("question"));
+  const opening = intros.find((i) => i.id.includes("opening"));
+  const paper = items.find((i) => i.type === "paper");
+  const image = items.find((i) => i.type === "image");
+  const timeline = items.filter((i) => i.type === "timeline");
+  const ruleLines = items.filter((i) => i.type === "ruleLine");
+  const sources = items.filter((i) => i.type === "source");
 
   return (
     <ChapterLayout
@@ -40,17 +66,21 @@ function CanMachinesThink() {
               conversation that people could not tell apart from a human's?
             </p>
             <p className="font-label text-xs text-mist leading-relaxed">
-              PAPER: Mind, volume 59, no. 236
-              <br />
-              PAGES 433-460, OCTOBER 1950
+              {paper && (
+                <>
+                  PAPER: {paper.journal}, volume {paper.volume}, no. {paper.issue}
+                  <br />
+                  PAGES {paper.pages}, {paper.date.toUpperCase()}
+                </>
+              )}
             </p>
           </div>
 
           <ImageSlot
-            src="/images/turing.jpg"
-            alt="Photograph of Alan Turing at the age of 16"
-            caption="Alan Turing (1912-1954) at the age of 16."
-            credit="possibly Arthur Reginald Chaffin, public domain, via Wikimedia Commons"
+            src={image?.src}
+            alt={image?.alt}
+            caption={image?.caption}
+            credit={image?.credit}
             hint="a licensed portrait of Alan Turing"
           />
         </div>
@@ -62,23 +92,23 @@ function CanMachinesThink() {
           CHAPTER 05 - THE INTELLIGENT ERA
         </p>
         <h2 className="mt-4 font-accent italic text-3xl sm:text-4xl text-snow">
-          {chapterIntro.question}
+          {question?.text}
         </h2>
-        <p className="mt-6 text-mist max-w-3xl">{chapterIntro.opening}</p>
+        <p className="mt-6 text-mist max-w-3xl">{opening?.text}</p>
       </section>
 
       {/* Two dates */}
       <section className="mt-24">
         <SectionLabel text="Chronology // two dates, one new field" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {timeline.map((item) => (
+          {timeline.map((item, index) => (
             <TimelineCard
-              key={item.year}
+              key={item.id}
               year={item.year}
               tag={item.tag}
               text={item.text}
               note={item.note}
-              accent={item.accent}
+              accent={index === 1}
             />
           ))}
         </div>
@@ -99,7 +129,7 @@ function CanMachinesThink() {
 
         <div className="mt-8 bg-ink rounded-lg p-6 font-label text-base sm:text-xl flex flex-col gap-3">
           {ruleLines.map((line) => (
-            <p key={line.word}>
+            <p key={line.id}>
               <span className="text-violet font-bold">{line.word}</span>{" "}
               {line.text}
             </p>
@@ -117,7 +147,7 @@ function CanMachinesThink() {
         </div>
       </section>
 
-      <SourcesStrip sources={sources} />
+      <SourcesStrip sources={sources.map((s) => s.text)} />
     </ChapterLayout>
   );
 }

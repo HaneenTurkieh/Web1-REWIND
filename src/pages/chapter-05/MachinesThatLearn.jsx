@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ChapterLayout from "../../components/chapter-05/ChapterLayout.jsx";
 import SectionLabel from "../../components/chapter-05/SectionLabel.jsx";
 import TimelineCard from "../../components/chapter-05/TimelineCard.jsx";
@@ -8,23 +8,39 @@ import BigLink from "../../components/chapter-05/BigLink.jsx";
 import SourcesStrip from "../../components/chapter-05/SourcesStrip.jsx";
 import usePageTitle from "../../hooks/chapter-05/usePageTitle.js";
 import { PATHS } from "../../config.js";
-import {
-  rules,
-  examples,
-  stages,
-  everydayUses,
-  history,
-  sources,
-} from "../../data/chapter-05/page14Data.js";
+
+const API_URL =
+  "https://6b07db9358419b87a438af78.mockapi.io/api/v1/artifacts2?chapterId=5";
+const PAGE = "14";
 
 function MachinesThatLearn() {
   usePageTitle("Machines That Learn");
 
-  // the id of the step that is shown now: "data", "learning" or "prediction"
-  const [activeStage, setActiveStage] = useState("data");
+  const [items, setItems] = useState([]);
+
+  // get the data of this page from the mock API
+  useEffect(() => {
+    fetch(API_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error("Wrong URL: " + res.status);
+        return res.json();
+      })
+      .then((data) => setItems(data.filter((i) => String(i.pageId) === PAGE)))
+      .catch((err) => console.log(err));
+  }, []);
+
+  const rules = items.filter((i) => i.type === "rule");
+  const examples = items.filter((i) => i.type === "example");
+  const stages = items.filter((i) => i.type === "stage");
+  const everydayUses = items.filter((i) => i.type === "everydayUse");
+  const history = items.filter((i) => i.type === "timeline");
+  const sources = items.filter((i) => i.type === "source");
+
+  // the name of the step that is shown now: "DATA", "LEARNING" or "PREDICTION"
+  const [activeStage, setActiveStage] = useState("DATA");
 
   // find the full object of the active step
-  const currentStage = stages.find((stage) => stage.id === activeStage);
+  const currentStage = stages.find((stage) => stage.name === activeStage);
 
   return (
     <ChapterLayout
@@ -63,7 +79,7 @@ function MachinesThatLearn() {
             {rules.map((item) => (
               <div key={item.id} className="bg-ink rounded p-4">
                 <p className="font-label text-sm">
-                  {item.id}. {item.rule}
+                  {item.order}. {item.text}
                 </p>
                 {item.evaded && (
                   <p className="mt-2 font-label text-xs text-alert">
@@ -85,7 +101,7 @@ function MachinesThatLearn() {
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
             {examples.map((example) => (
               <div
-                key={example.file}
+                key={example.id}
                 className="bg-ink rounded p-3 flex flex-col gap-2"
               >
                 <span className="font-label text-xs text-mist">
@@ -118,11 +134,11 @@ function MachinesThatLearn() {
           {stages.map((stage) => (
             <button
               key={stage.id}
-              onClick={() => setActiveStage(stage.id)}
-              aria-pressed={activeStage === stage.id}
+              onClick={() => setActiveStage(stage.name)}
+              aria-pressed={activeStage === stage.name}
               className={
                 "flex-1 text-left rounded-2xl border-2 p-4 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet " +
-                (activeStage === stage.id
+                (activeStage === stage.name
                   ? "border-violet bg-panel-soft text-snow"
                   : "border-line bg-panel text-mist hover:text-snow")
               }
@@ -137,7 +153,7 @@ function MachinesThatLearn() {
 
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
           <StagePanel
-            active={activeStage === "data"}
+            active={activeStage === "DATA"}
             title="LABELLED EXAMPLES"
             subtitle="Many examples, each with a label"
           >
@@ -155,7 +171,7 @@ function MachinesThatLearn() {
           </StagePanel>
 
           <StagePanel
-            active={activeStage === "learning"}
+            active={activeStage === "LEARNING"}
             title="A SIMPLE NEURAL NETWORK"
             subtitle="Concept drawing"
           >
@@ -163,7 +179,7 @@ function MachinesThatLearn() {
           </StagePanel>
 
           <StagePanel
-            active={activeStage === "prediction"}
+            active={activeStage === "PREDICTION"}
             title="A NEW MESSAGE"
             subtitle="Illustrative guess, not a real model"
           >
@@ -180,9 +196,9 @@ function MachinesThatLearn() {
 
         <div className="mt-6 bg-panel rounded-2xl shadow-sm p-6" aria-live="polite">
           <p className="font-label text-xs font-bold tracking-widest text-violet">
-            {currentStage.title}
+            {currentStage?.title}
           </p>
-          <p className="mt-3 text-lg">{currentStage.text}</p>
+          <p className="mt-3 text-lg">{currentStage?.text}</p>
         </div>
       </section>
 
@@ -205,14 +221,14 @@ function MachinesThatLearn() {
       <section className="mt-24">
         <SectionLabel text="Two moments" />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {history.map((item) => (
+          {history.map((item, index) => (
             <TimelineCard
-              key={item.year}
+              key={item.id}
               year={item.year}
               tag={item.tag}
               text={item.text}
               note={item.note}
-              accent={item.accent}
+              accent={index === 1}
             />
           ))}
         </div>
@@ -221,7 +237,7 @@ function MachinesThatLearn() {
         </div>
       </section>
 
-      <SourcesStrip sources={sources} />
+      <SourcesStrip sources={sources.map((s) => s.text)} />
     </ChapterLayout>
   );
 }
