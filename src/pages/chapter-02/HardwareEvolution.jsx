@@ -1,13 +1,16 @@
-
 import HardwareNavbar from '../../components/chapter-02/HardwareNavbar'
 import HardwareFooter from '../../components/chapter-02/HardwareFooter'
 import '../../styles/chapter-02/hardware.css'
-import vacuumTubeImg from '../../../chapter-02/images/img1.png'
-import exhibitVacuumImg from '../../../chapter-02/images/The vacuum.png'
-import transistorImg from '../../../chapter-02/images/The transistor.png'
-import integratedCircuitImg from '../../../chapter-02/images/IC.png'
 import { useState } from 'react'
 import HardwareClosing from '../../components/chapter-02/HardwareClosing'
+
+// Images from public/images/chapter-02/
+const vacuumTubeImg = '/images/chapter-02/img1.png'
+const exhibitVacuumImg = '/images/chapter-02/The%20vacuum.png'
+const transistorImg = '/images/chapter-02/The%20transistor.png'
+const integratedCircuitImg = '/images/chapter-02/IC.png'
+
+
 
 const artifactDetails = {
     vacuum: {
@@ -75,7 +78,9 @@ function HardwareEvolution() {
             </h1>
 
             <p id="description">How did computers shrink from rooms full of glass tubes into the technology we carry every day?</p>
-            <a className="btn" href="#exhibition">EXPLORE THE BREAKTHROUGHS</a>
+            <a href="#exhibition" className="btn">
+              EXPLORE THE BREAKTHROUGHS
+            </a>
           </div>
 
           <div className="hero-img-container">

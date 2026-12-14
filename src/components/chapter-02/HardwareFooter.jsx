@@ -1,4 +1,6 @@
 
+import { Link } from 'react-router'
+
 function HardwareFooter({
     pageNumber,
     previousLabel,
@@ -6,16 +8,22 @@ function HardwareFooter({
     previousHref,
     nextHref
 }) {
+    function scrollToTop() {
+        window.scrollTo(0, 0)
+    }
+
     return (
         <footer className="hardware-footer">
-
-            {/* Previous and Next page navigation */}
             <nav className="footer-navigation" aria-label="Page navigation">
 
                 {previousHref ? (
-                    <a href={previousHref} className="footer-previous">
+                    <Link
+                        to={previousHref}
+                        className="footer-previous"
+                        onClick={scrollToTop}
+                    >
                         ← PREVIOUS / {previousLabel}
-                    </a>
+                    </Link>
                 ) : (
                     <span className="footer-previous">
                         ← PREVIOUS / {previousLabel}
@@ -27,9 +35,13 @@ function HardwareFooter({
                 </span>
 
                 {nextHref ? (
-                    <a href={nextHref} className="footer-next">
+                    <Link
+                        to={nextHref}
+                        className="footer-next"
+                        onClick={scrollToTop}
+                    >
                         NEXT / {nextLabel} →
-                    </a>
+                    </Link>
                 ) : (
                     <span className="footer-next">
                         NEXT / {nextLabel} →
@@ -38,9 +50,7 @@ function HardwareFooter({
 
             </nav>
 
-            {/* Museum archive information */}
             <div className="footer-archive">
-
                 <div className="footer-brand">
                     <h3>REWIND ARCHIVE</h3>
                     <p>AN INTERACTIVE MUSEUM OF COMPUTING HISTORY</p>
@@ -50,9 +60,7 @@ function HardwareFooter({
                     <p>PAST — PRESENT — FUTURE</p>
                     <p>SOURCES / CREDITS</p>
                 </div>
-
             </div>
-
         </footer>
     )
 }
