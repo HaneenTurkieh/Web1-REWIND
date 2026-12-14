@@ -43,10 +43,6 @@ const Page8Intro = ({ page }) => {
                     <p className="text-sm mt-4">{page.pioneer.description}</p>
                 </div>)}
             </div>
-        
-        
-        
-        
         </div>
 
     </section>
