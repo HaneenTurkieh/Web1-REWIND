@@ -6,25 +6,26 @@ import SourcesStrip from "../../components/chapter-05/SourcesStrip.jsx";
 import usePageTitle from "../../hooks/chapter-05/usePageTitle.js";
 import { PATHS } from "../../config.js";
 
-const API_URL =
-  "https://6b07db9358419b87a438af78.mockapi.io/api/v1/artifacts2?chapterId=5";
-const PAGE = "15";
-
 function GenerativeEra() {
   usePageTitle("The Generative Era");
 
-  const [items, setItems] = useState([]);
+  const [page, setPage] = useState({});
 
   // get the data of this page from the mock API
   useEffect(() => {
-    fetch(API_URL)
-      .then((res) => {
-        if (!res.ok) throw new Error("Wrong URL: " + res.status);
-        return res.json();
-      })
-      .then((data) => setItems(data.filter((i) => String(i.pageId) === PAGE)))
-      .catch((err) => console.log(err));
+    const fetchData = async () => {
+      const response = await fetch(
+        "https://6b074b9758419b87a4381ec0.mockapi.io/api/v1/artifacts/15"
+      );
+      const data = await response.json();
+      setPage(data);
+    };
+
+    fetchData();
   }, []);
+
+  // the list of records of this page (empty until the data arrives)
+  const items = page.records || [];
 
   const steps = items.filter((i) => i.type === "step");
   const strengths = items.filter((i) => i.type === "strength");
