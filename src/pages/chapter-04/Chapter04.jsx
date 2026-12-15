@@ -3,8 +3,11 @@ import { Routes, Route, Link, Navigate } from "react-router";
 import Page10 from "./Page10.jsx";
 import Page11 from "./Page11.jsx";
 import Page12 from "./Page12.jsx";
+import { ROUTES } from "../../routes.js";
 
-function ChapterNavigation({ previous, next }) {
+// previous and next are paths. Page 10 goes back to Chapter 03
+// and page 12 goes forward to Chapter 05.
+function ChapterNavigation({ previous, previousLabel = "Previous", next, nextLabel = "Next" }) {
     return (
         <div className="bg-[#E8EAE5] p-4 md:p-6">
 
@@ -17,7 +20,7 @@ function ChapterNavigation({ previous, next }) {
                             onClick={() => window.scrollTo(0, 0)}
                             className="border border-black px-5 py-3 rounded-xl"
                         >
-                            Previous
+                            &larr; {previousLabel}
                         </Link>
                     )}
                 </div>
@@ -29,7 +32,7 @@ function ChapterNavigation({ previous, next }) {
                             onClick={() => window.scrollTo(0, 0)}
                             className="bg-black text-white px-5 py-3 rounded-xl"
                         >
-                            Next
+                            {nextLabel} &rarr;
                         </Link>
                     )}
                 </div>
@@ -46,7 +49,7 @@ function Chapter04() {
 
             <Route
                 index
-                element={<Navigate to="/chapter-04/page10" replace />}
+                element={<Navigate to={ROUTES.ch4Page1} replace />}
             />
 
             <Route
@@ -56,7 +59,9 @@ function Chapter04() {
                         <Page10 />
 
                         <ChapterNavigation
-                            next="/chapter-04/page11"
+                            previous={ROUTES.ch3Page3}
+                            previousLabel="CH 03 / The World Runs on Code"
+                            next={ROUTES.ch4Page2}
                         />
                     </>
                 }
@@ -69,8 +74,8 @@ function Chapter04() {
                         <Page11 />
 
                         <ChapterNavigation
-                            previous="/chapter-04/page10"
-                            next="/chapter-04/page12"
+                            previous={ROUTES.ch4Page1}
+                            next={ROUTES.ch4Page3}
                         />
                     </>
                 }
@@ -83,7 +88,9 @@ function Chapter04() {
                         <Page12 />
 
                         <ChapterNavigation
-                            previous="/chapter-04/page11"
+                            previous={ROUTES.ch4Page2}
+                            next={ROUTES.ch5Page1}
+                            nextLabel="CH 05 / Can Machines Think?"
                         />
                     </>
                 }

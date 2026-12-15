@@ -1,4 +1,34 @@
+import { useState, useEffect } from "react";
+
 function Page10() {
+    const [page, setPage] = useState({});
+    const [error, setError] = useState("");
+
+    // get the data of this page from the mock API
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await fetch(
+                    "https://6b074b9758419b87a4381ec0.mockapi.io/api/v1/artifacts/10"
+                );
+                if (!response.ok) throw new Error("API error: " + response.status);
+                const data = await response.json();
+                setPage(data);
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+
+        fetchData();
+    }, []);
+
+    // the list of records of this page (empty until the data arrives)
+    const items = page.records || [];
+    const intro = items.find((i) => i.type === "intro");
+    const image = items.find((i) => i.type === "image");
+    const story = items.find((i) => i.type === "story");
+    const timeline = items.filter((i) => i.type === "timeline");
+
     return (
         <div className="min-h-screen bg-[#E8EAE5] text-black p-4 md:p-6">
 
@@ -9,74 +39,57 @@ function Page10() {
                     <span>PAGE 10</span>
                 </div>
 
+                {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
+
                 <p className="mt-8 text-gray-600">
-                    THE CONNECTED WORLD / 1970s–1980s
+                    THE CONNECTED WORLD / {intro?.year}
                 </p>
 
                 <h1 className="text-3xl md:text-4xl font-bold mt-4 mb-6">
-                    THE PERSONAL COMPUTER ERA.
+                    {intro?.title}
                 </h1>
 
                 <p className="mb-8 text-gray-700">
-                    Computers were no longer confined to laboratories
-                    and large institutions. They entered homes,
-                    connected across networks, and eventually
-                    became part of everyday life.
+                    {intro?.description}
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
 
                     <div>
                         <img
-                            src="https://upload.wikimedia.org/wikipedia/commons/0/05/Macintosh_128k_computer%2C_January_1984%2C_by_Bernard_Gotfryd_-_%28cropped_to_remove_individual%29.jpg"
+                            src={image?.image}
                             alt="Apple Macintosh 1984"
                             className="w-full h-56 md:h-80 object-cover rounded-2xl"
                         />
 
                         <p className="text-sm text-gray-600 mt-2">
-                            APPLE MACINTOSH / 1984
+                            {image?.title}
                         </p>
                     </div>
 
                     <div>
                         <h2 className="text-xl md:text-2xl font-bold mb-4">
-                            From laboratories to everyday life.
+                            {story?.title}
                         </h2>
 
-                        <p className="text-gray-700 mb-4">
-                            During the 1970s and 1980s, personal
-                            computers became more accessible
-                            to individuals and businesses.
-                        </p>
-
-                        <p className="text-gray-700">
-                            Graphical user interfaces made
-                            computers easier to use through
-                            icons, windows and a mouse.
-                        </p>
+                        {story?.description.split("\n\n").map((paragraph) => (
+                            <p key={paragraph} className="text-gray-700 mb-4 last:mb-0">
+                                {paragraph}
+                            </p>
+                        ))}
                     </div>
 
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
 
-                    <div className="border-t pt-4">
-                        <h2 className="text-3xl font-bold">1970s</h2>
-                        <h3 className="font-semibold">Early PCs</h3>
-                        <p>Personal computing began to reach individuals.</p>
-                    </div>
-
-                    <div className="border-t pt-4">
-                        <h2 className="text-3xl font-bold">1981</h2>
-                        <h3 className="font-semibold">IBM PC</h3>
-                        <p>Personal computers became more widely used.</p>
-                    </div>
-
-                    <div className="border-t pt-4">
-                        <h2 className="text-3xl font-bold">1984</h2>
-                        <h3 className="font-semibold">Macintosh</h3>
-                        <p>Graphical interfaces made computing easier.</p>
-                    </div>
+                    {timeline.map((event) => (
+                        <div key={event.title} className="border-t pt-4">
+                            <h2 className="text-3xl font-bold">{event.year}</h2>
+                            <h3 className="font-semibold">{event.title}</h3>
+                            <p>{event.description}</p>
+                        </div>
+                    ))}
 
                 </div>
 

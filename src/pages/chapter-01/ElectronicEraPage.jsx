@@ -1,24 +1,61 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import '../../styles/chapter-01.css';
+import { ROUTES } from '../../routes.js';
+
+// css class for each fact card and artifact card (keeps the staggered layout)
+const FACT_OFFSETS = ['', 'offset-1', 'offset-2'];
+const ARTIFACT_LAYOUT = [
+  { card: '', img: 'h-280', loc: 'tertiary' },
+  { card: 'colossus-offset', img: 'h-360', loc: 'secondary' },
+  { card: 'eniac-offset', img: 'h-420', loc: 'tertiary' },
+];
 
 export default function ElectronicEraPage() {
+  const [page, setPage] = useState({});
+  const [error, setError] = useState('');
+
+  // get the data of this page from the mock API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          'https://6b074b9758419b87a4381ec0.mockapi.io/api/v1/artifacts/3'
+        );
+        if (!response.ok) throw new Error('API error: ' + response.status);
+        const data = await response.json();
+        setPage(data);
+      } catch (err) {
+        setError(err.message);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // the list of records of this page (empty until the data arrives)
+  const items = page.records || [];
+  const hero = items.find((i) => i.type === 'hero');
+  const facts = items.filter((i) => i.type === 'fact');
+  const artifacts = items.filter((i) => i.type === 'artifact');
+
   return (
     <div className="ch01-p3-wrapper">
       {/* HEADER */}
       <header className="ch01-header">
         <div className="ch01-container ch01-header-inner">
-          <a className="ch01-logo" data-path="exhibition-home" href="#">
+          <Link className="ch01-logo" to={ROUTES.home}>
             <span className="ch01-logo-icon">◀◀</span>REWIND
-          </a>
+          </Link>
           <div className="ch01-nav-group">
             <nav className="ch01-nav">
-              <a className="ch01-nav-link" data-path="exhibition-home" href="#">HOME</a>
+              <Link className="ch01-nav-link" to={ROUTES.home}>HOME</Link>
               <span className="ch01-dot">·</span>
-              <a aria-current="page" className="ch01-nav-link active" data-path="curatorial-journey" href="#">JOURNEY</a>
+              <Link aria-current="page" className="ch01-nav-link active" to={ROUTES.home}>JOURNEY</Link>
               <span className="ch01-dot">·</span>
-              <a className="ch01-nav-link" data-path="chapter-index" href="#">CHAPTERS</a>
+              <Link className="ch01-nav-link" to={ROUTES.home}>CHAPTERS</Link>
               <span className="ch01-dot">·</span>
-              <a className="ch01-nav-link" data-path="archive-sources" href="#">SOURCES</a>
+              <Link className="ch01-nav-link" to={ROUTES.home}>SOURCES</Link>
             </nav>
             <div className="ch01-lang-switch">
               <span className="ch01-dot">·</span>
@@ -32,6 +69,7 @@ export default function ElectronicEraPage() {
 
       {/* MAIN CONTENT */}
       <main className="ch01-main">
+        {error && <p role="alert">{error}</p>}
         {/* COMPACT CHAPTER STATUS STRIP */}
         <div className="ch01-status-strip">
           <div className="ch01-status-left">
@@ -49,10 +87,7 @@ export default function ElectronicEraPage() {
         <section className="ch01-hero">
           <div
             className="ch01-hero-bg"
-            style={{
-              backgroundImage:
-                "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBW54eVRC48RwRp9bwZSSLJtvR-VXOOZo9_iYFmpylCWM1C54XMf5zU470AggibPrMf34306NGxG7u5kUdD_NMO_aD24CsvlN7ACXJ5f9-RTNm8kI2dUIJ8O_pmzaT4zFAUH9JoDhCVwVh7pBzzxVI_kiTigKl1vQPxaoqZRUyV8jGjTHcziSMC2yUiQyQRwxtTOfwvf7mwAMIl-PmuCXz67ufWs6qdIHzJyQj4rA')",
-            }}
+            style={{ backgroundImage: hero ? `url('${hero.image}')` : undefined }}
           ></div>
           <div className="ch01-hero-scrim-v"></div>
           <div className="ch01-hero-scrim-h"></div>
@@ -60,7 +95,7 @@ export default function ElectronicEraPage() {
           <div className="ch01-container ch01-hero-content">
             <div className="ch01-room-badge">
               <span className="ch01-badge-dot"></span>
-              <span className="ch01-badge-text">ROOM 03 — THE FIRST ELECTRONIC COMPUTERS — 1941–1946</span>
+              <span className="ch01-badge-text">ROOM 03 — THE FIRST ELECTRONIC COMPUTERS — {hero?.year}</span>
             </div>
 
             <h1 className="ch01-hero-title">
@@ -71,16 +106,12 @@ export default function ElectronicEraPage() {
 
             <div className="ch01-hero-grid">
               <div className="ch01-hero-lead-col">
-                <p className="ch01-hero-lead">
-                  Gears and relays were slow. In the 1940s, engineers began calculating with electronics — using
-                  thousands of vacuum tubes to switch electrical currents at speeds mechanical levers could never
-                  match.
-                </p>
+                <p className="ch01-hero-lead">{hero?.description}</p>
               </div>
               <div className="ch01-hero-meta-col">
-                <span>PENN ENGINEERING / BALLISTIC RESEARCH LAB</span>
-                <span>CYCLE TIME: 200 MICROSECONDS PER 10-DIGIT MULTIPLICATION</span>
-                <span>TOTAL MASS: 30 SHORT TONS (60,000 LBS)</span>
+                <span>{hero?.input}</span>
+                <span>{hero?.process}</span>
+                <span>{hero?.output}</span>
               </div>
             </div>
           </div>
@@ -205,35 +236,14 @@ export default function ElectronicEraPage() {
 
             {/* Three Architectural Facts */}
             <div className="ch01-facts-grid">
-              <div className="ch01-fact-card">
-                <span className="ch01-fact-tag">01 / ELECTRONIC THERMIONICS</span>
-                <div className="ch01-fact-num">≈17,500</div>
-                <div className="ch01-fact-sub">VACUUM TUBES</div>
-                <p className="ch01-fact-desc">
-                  Tubes burned out every two days during peak calculations. Locating a defective valve in a maze of
-                  nearly eighteen thousand glowing glass envelopes was an art form in itself.
-                </p>
-              </div>
-
-              <div className="ch01-fact-card offset-1">
-                <span className="ch01-fact-tag">02 / STRUCTURAL DEADWEIGHT</span>
-                <div className="ch01-fact-num">≈27 TONNES</div>
-                <div className="ch01-fact-sub">AGGREGATE MASS</div>
-                <p className="ch01-fact-desc">
-                  Constructed with heavy steel frames, copper buss bars, and specialized air blowers. Drawing 150 kW
-                  of electrical power, it famously dimmed streetlights in Philadelphia when fired.
-                </p>
-              </div>
-
-              <div className="ch01-fact-card offset-2">
-                <span className="ch01-fact-tag">03 / PHYSICAL FOOTPRINT</span>
-                <div className="ch01-fact-num">≈167 m²</div>
-                <div className="ch01-fact-sub">OF FLOOR SPACE</div>
-                <p className="ch01-fact-desc">
-                  Programming meant walking: plugging hundreds of heavy trunk cables and setting thousands of
-                  multiposition rotary switches over multiple grueling days for a single execution pass.
-                </p>
-              </div>
+              {facts.map((fact, i) => (
+                <div key={fact.title} className={`ch01-fact-card ${FACT_OFFSETS[i]}`}>
+                  <span className="ch01-fact-tag">{fact.year}</span>
+                  <div className="ch01-fact-num">{fact.input}</div>
+                  <div className="ch01-fact-sub">{fact.title}</div>
+                  <p className="ch01-fact-desc">{fact.description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -250,67 +260,20 @@ export default function ElectronicEraPage() {
             </div>
 
             <div className="ch01-artifacts-grid">
-              {/* Artifact 01: Zuse Z3 */}
-              <div className="ch01-artifact-card">
-                <div className="ch01-artifact-img-wrap h-280">
-                  <img
-                    alt="Zuse Z3"
-                    className="ch01-artifact-img"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCI7o670QaVcw98ZE5I74EwpN8eamzxe8mTpaxCnhscXkJOYa1GY6GmLhYNpHrzxfXRJap8z_zodWIuaq6uvNeNx9Fn4VGzjXnNjuUoYv3fNlAzWremtf7JgNpuoDoqLkwbUUrZN4leL3bu8fkzGg1cWp5DWII_v3iT1zU369WI7eWICOdcsvMvGsmZ2dmU7PimnZyh8_JSZqhWyUTJLAF10uWZEFhQE31NGz3maA"
-                  />
-                  <div className="ch01-acc-badge">ACC. 1941.Z3</div>
+              {artifacts.map((artifact, i) => (
+                <div key={artifact.title} className={`ch01-artifact-card ${ARTIFACT_LAYOUT[i].card}`}>
+                  <div className={`ch01-artifact-img-wrap ${ARTIFACT_LAYOUT[i].img}`}>
+                    <img alt={artifact.title} className="ch01-artifact-img" src={artifact.image} />
+                    <div className="ch01-acc-badge">{artifact.input}</div>
+                  </div>
+                  <div className="ch01-artifact-body">
+                    <h3 className="ch01-artifact-title">{artifact.title}</h3>
+                    <span className={`ch01-artifact-loc ${ARTIFACT_LAYOUT[i].loc}`}>{artifact.year}</span>
+                    <p className="ch01-artifact-desc">{artifact.description}</p>
+                    {artifact.process && <div className="ch01-artifact-cap">{artifact.process}</div>}
+                  </div>
                 </div>
-                <div className="ch01-artifact-body">
-                  <h3 className="ch01-artifact-title">Zuse Z3</h3>
-                  <span className="ch01-artifact-loc tertiary">BERLIN, GERMANY — 1941</span>
-                  <p className="ch01-artifact-desc">
-                    Konrad Zuse’s programmable machine, built with electromechanical relays. While binary and
-                    tape-driven, its mechanical contacts restricted switching speeds to mere fractions of a second.
-                  </p>
-                </div>
-              </div>
-
-              {/* Artifact 02: Colossus */}
-              <div className="ch01-artifact-card colossus-offset">
-                <div className="ch01-artifact-img-wrap h-360">
-                  <img
-                    alt="Colossus"
-                    className="ch01-artifact-img"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmRM8hKMty48ZWfHgxL3BxyR2mYtTxtP79knKYYmy15N0lhsXjpTud1HWJfBBSbIbUtWULHL5q8VSf9bPGycf93cubeNcCnEKHRc7rqUaq_4ewo4qHCqgk__J94F5ks7t2NqiGLp8bKHc-KYlYzW5cQZAetq_88bcCPdqUcQq8se3zjAnnov0DwfHXQsyv0GqsKPUSYlcMXd44rgNX9vn6q79jv2dn6SIKW86GNQ"
-                  />
-                  <div className="ch01-acc-badge">ACC. 1944.COLOSSUS</div>
-                </div>
-                <div className="ch01-artifact-body">
-                  <h3 className="ch01-artifact-title">Colossus</h3>
-                  <span className="ch01-artifact-loc secondary">BLETCHLEY PARK, UK — 1944</span>
-                  <p className="ch01-artifact-desc">
-                    Built at Bletchley Park by Tommy Flowers to help break encrypted German Lorenz teleprinter
-                    messages. Electronic, blazing fast, but designed purposefully for one cryptographic task.
-                  </p>
-                </div>
-              </div>
-
-              {/* Artifact 03: ENIAC */}
-              <div className="ch01-artifact-card eniac-offset">
-                <div className="ch01-artifact-img-wrap h-420">
-                  <img
-                    alt="ENIAC"
-                    className="ch01-artifact-img"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO80VDOS7-3Ui3y-fLXtoLQ5hWctgH-T4CSBPYDOpqtsRVkpuYdN8e7S9HzgG35lrykCQuWHnbPUWT5G42RDSFgh3I50w41u6u9fcV9KrAbAKdFP4oh2PDMuM5NCLj_X-box_ZFAIWd2gacZTiN4_apHqb1LSLk_d_mo4nu2mrdsYfDZxmpqc0ZL2-oZYQszLE61qYwjw-DA0hCnewh-Wad2uEd3Dytz9YzVdF0g"
-                  />
-                  <div className="ch01-acc-badge">ACC. 1945.ENIAC</div>
-                </div>
-                <div className="ch01-artifact-body">
-                  <h3 className="ch01-artifact-title">ENIAC</h3>
-                  <span className="ch01-artifact-loc tertiary">PHILADELPHIA, USA — 1945</span>
-                  <p className="ch01-artifact-desc">
-                    General-purpose and fully electronic. Programmed manually by Kathleen McNulty, Jean Jennings,
-                    Betty Snyder, Marlyn Wescoff, Frances Bilas, and Ruth Lichterman — who translated differential
-                    calculus into physical electrical topologies.
-                  </p>
-                  <div className="ch01-artifact-cap">OPERATIONAL CAPACITY: 5,000 ADDITIONS / SEC</div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -322,20 +285,20 @@ export default function ElectronicEraPage() {
             <h3 className="ch01-closing-quote">
               “Computers had become electronic. The next revolution would change their size forever.”
             </h3>
-            <a className="ch01-cta-btn" data-path="chapter-02" href="#">
+            <Link className="ch01-cta-btn" to={ROUTES.ch2Page1}>
               <span>ENTER THE HARDWARE REVOLUTION</span>
               <span className="ch01-cta-arrow">→</span>
-            </a>
+            </Link>
           </div>
         </section>
 
         {/* CURATORIAL PAGINATION FOOTER STRIP */}
         <nav className="ch01-pagination">
           <div className="ch01-container ch01-pagination-inner">
-            <a className="ch01-page-link-prev" data-path="chapter-01-page-02" href="#">
+            <Link className="ch01-page-link-prev" to={ROUTES.ch1Page2}>
               <span>←</span>
               <span>PREVIOUS 02 // BEFORE THE COMPUTER</span>
-            </a>
+            </Link>
             <div className="ch01-dots">
               <span className="ch01-p-dot"></span>
               <span className="ch01-p-dot"></span>
@@ -343,9 +306,9 @@ export default function ElectronicEraPage() {
               <span className="ch01-p-dot"></span>
               <span className="ch01-p-dot"></span>
             </div>
-            <a className="ch01-page-link-next" data-path="chapter-01-page-04" href="#">
+            <Link className="ch01-page-link-next" to={ROUTES.ch2Page1}>
               <span>NEXT → 04 // SMALLER. FASTER. EVERYWHERE.</span>
-            </a>
+            </Link>
           </div>
         </nav>
       </main>

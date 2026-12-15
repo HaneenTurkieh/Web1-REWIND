@@ -1,12 +1,13 @@
 // All the paths and shared text of Chapter 05 live here.
-// If your team uses different routes, change them in this one file only.
+// The real paths come from src/routes.js (the routes of the whole site).
+import { ROUTES } from "./routes.js";
 
 export const PATHS = {
-  journeyMap: "/", // the original journey map (ask your leader for the real path)
-  chapter4End: "/", // last page of Chapter 04 (ask your teammate for the real path)
-  page13: "/chapter-5/can-machines-think",
-  page14: "/chapter-5/machines-that-learn",
-  page15: "/chapter-5/the-generative-era",
+  journeyMap: ROUTES.home, // the journey map on the home page
+  chapter4End: ROUTES.ch4Page3, // last page of Chapter 04
+  page13: ROUTES.ch5Page1,
+  page14: ROUTES.ch5Page2,
+  page15: ROUTES.ch5Page3,
 };
 
 export const CHAPTER_TITLE = "CH 05 - THE INTELLIGENT ERA";

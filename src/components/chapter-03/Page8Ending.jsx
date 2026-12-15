@@ -1,4 +1,6 @@
-const Page8Ending = ({ page }) => {
+import { Link } from "react-router";
+
+const Page8Ending = ({ page, next }) => {
 
     return (
         <section className="bg-[#0C1C2C] text-white p-6 md:p-12">
@@ -13,9 +15,9 @@ const Page8Ending = ({ page }) => {
                     
                     <p className="mt-6 text-gray-300">{page.ending.description}</p>
 
-                    <button className="bg-[#F1EFE7] text-black font-bold p-4 mt-8">
+                    <Link to={next} className="inline-block bg-[#F1EFE7] text-black font-bold p-4 mt-8">
                         {page.ending.buttonText}
-                    </button>
+                    </Link>
 
                 </div>
             )}

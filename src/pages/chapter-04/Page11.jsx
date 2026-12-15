@@ -1,4 +1,37 @@
+import { useState, useEffect } from "react";
+import ImageCredit from "./components/ImageCredit.jsx";
+
 function Page11() {
+    const [page, setPage] = useState({});
+    const [error, setError] = useState("");
+
+    // get the data of this page from the mock API
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await fetch(
+                    "https://6b074b9758419b87a4381ec0.mockapi.io/api/v1/artifacts/11"
+                );
+                if (!response.ok) throw new Error("API error: " + response.status);
+                const data = await response.json();
+                setPage(data);
+            } catch (err) {
+                setError(err.message);
+            }
+        };
+
+        fetchData();
+    }, []);
+
+    // the list of records of this page (empty until the data arrives)
+    const items = page.records || [];
+    const intro = items.find((i) => i.type === "intro");
+    const image = items.find((i) => i.type === "image");
+    const story = items.find((i) => i.type === "story");
+    const comparisonTitle = items.find((i) => i.type === "comparison-title");
+    const internet = items.find((i) => i.type === "internet");
+    const web = items.find((i) => i.type === "web");
+
     return (
         <div className="min-h-screen bg-[#E8EAE5] text-black p-4 md:p-6">
 
@@ -9,77 +42,52 @@ function Page11() {
                     <span>PAGE 11</span>
                 </div>
 
+                {error && <p role="alert" className="mt-4 text-red-700">{error}</p>}
+
                 <p className="mt-8 text-gray-600">
-                    THE CONNECTED WORLD / 1969–1990s
+                    THE CONNECTED WORLD / {intro?.year}
                 </p>
 
                 <h1 className="text-3xl md:text-4xl font-bold mt-4 mb-6">
-                    A WORLD CONNECTED.
+                    {intro?.title}
                 </h1>
 
                 <p className="mb-8 text-gray-700">
-                    Connecting computers changed the way people
-                    communicated and shared information around
-                    the world.
+                    {intro?.description}
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
 
                     <div>
                         <img
-                            src="https://upload.wikimedia.org/wikipedia/commons/d/d1/First_Web_Server.jpg"
+                            src={image?.image}
                             alt="The first web server at CERN"
                             className="w-full h-56 md:h-80 object-cover rounded-2xl"
                         />
 
                         <p className="text-sm text-gray-600 mt-2">
-                            THE FIRST WEB SERVER / CERN
+                            {image?.title}
                         </p>
 
-                        <a
-                            href="https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg"
-                            className="text-xs text-gray-600 underline"
-                        >
-                            Photo: Coolcaesar
-                        </a>
-
-                        <span className="text-xs text-gray-600">
-                            {" / "}
-                            <a
-                                href="https://creativecommons.org/licenses/by-sa/3.0/"
-                                className="underline"
-                            >
-                                CC BY-SA 3.0
-                            </a>
-                        </span>
+                        <ImageCredit text={image?.description} />
                     </div>
 
                     <div>
                         <h2 className="text-xl md:text-2xl font-bold mb-4">
-                            The Birth of the Web
+                            {story?.title}
                         </h2>
 
-                        <p className="text-gray-700 mb-4">
-                            ARPANET began in 1969 as an early
-                            computer network that helped shape
-                            the modern Internet.
-                        </p>
-
-                        <p className="text-gray-700 mb-4">
-                            In 1989, Tim Berners-Lee invented
-                            the World Wide Web at CERN.
-                        </p>
-
-                        <p className="text-gray-700">
-                            The Web allowed people to access
-                            information through linked pages.
-                        </p>
+                        {story?.description.split("\n\n").map((paragraph) => (
+                            <p key={paragraph} className="text-gray-700 mb-4 last:mb-0">
+                                {paragraph}
+                            </p>
+                        ))}
                     </div>
 
                 </div>
 
                 <h2 className="text-xl md:text-2xl font-bold mt-10 mb-4">
-                    Internet vs World Wide Web
+                    {comparisonTitle?.title}
                 </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -87,28 +95,20 @@ function Page11() {
                     <div className="bg-[#D2D6D7] p-4 md:p-6 rounded-xl">
 
                         <h3 className="text-xl font-bold mb-2">
-                            INTERNET
+                            {internet?.title}
                         </h3>
 
-                        <p>
-                            A global network that connects
-                            computers and allows them to
-                            exchange data.
-                        </p>
+                        <p>{internet?.description}</p>
 
                     </div>
 
                     <div className="bg-black text-white p-4 md:p-6 rounded-xl">
 
                         <h3 className="text-xl font-bold mb-2">
-                            WORLD WIDE WEB
+                            {web?.title}
                         </h3>
 
-                        <p>
-                            A system of linked web pages
-                            accessed through the Internet
-                            using a web browser.
-                        </p>
+                        <p>{web?.description}</p>
 
                     </div>
 

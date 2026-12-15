@@ -3,6 +3,7 @@ import HardwareFooter from '../../components/chapter-02/HardwareFooter'
 import '../../styles/chapter-02/hardware.css'
 import { useState, useEffect } from 'react'
 import HardwareClosing from '../../components/chapter-02/HardwareClosing'
+import { ROUTES } from '../../routes.js'
 
 // Images from public/images/chapter-02/
 const vacuumTubeImg = '/images/chapter-02/img1.png'
@@ -177,6 +178,7 @@ function HardwareEvolution() {
       <HardwareFooter
           pageNumber="04"
           previousLabel="WHEN MACHINES BECAME ELECTRONIC"
+          previousHref={ROUTES.ch1Page3}
           nextLabel="A COMPUTER ON A CHIP"
           nextHref="/chapter-02/microprocessor"
       />

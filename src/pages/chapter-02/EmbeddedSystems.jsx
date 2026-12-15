@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router'
 import HardwareNavbar from '../../components/chapter-02/HardwareNavbar'
 import HardwareFooter from '../../components/chapter-02/HardwareFooter'
+import { ROUTES } from '../../routes.js'
 import EmbeddedExplorer from '../../components/chapter-02/EmbeddedExplorer'
 
 import '../../styles/chapter-02/hardware.css'
@@ -191,7 +192,8 @@ function EmbeddedSystems() {
                 pageNumber="06"
                 previousLabel="A COMPUTER ON A CHIP"
                 previousHref="/chapter-02/microprocessor"
-                nextLabel="CHAPTER 03 — COMING SOON"
+                nextLabel="CHAPTER 03 — SPEAKING IN 0s AND 1s"
+                nextHref={ROUTES.ch3Page1}
             />
         </div>
     )

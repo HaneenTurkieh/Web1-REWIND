@@ -1,48 +1,53 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import "../../styles/RewindHome.css";
-/* ---------- Image sources ---------- */
-const IMG = {
-  pascaline:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuAmLAJie702a8BBdGI3jVtxQT7sPkIryflHgtBJiYclDrvBCJk5UgDy5eea-JzBSf3JC8mWRFTulBsgXRDYSOpeIkg7_tII4bsdhcPumjvno-mGC7VAZ1elmhfgmmOjuhAypF0P5XOJIQj0WBPaWrxkg_UjWt4Zs1Ikz4K1kkKS-Rup0qFYqht-zrBimZB1NWWQM1BgkcX94TL3zetfwu7f3JJ_jyYD4gGJxsC6cQ",
-  punchCard:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBn0PIf_YvtkI83hyR5tX7_NJkAy8oxOVzDnMbAK3kyZ61PSsu0JGB1hGUcIpVOhrE3IhqD6G7yegzOM119gitvtH40p_mEdQkPbbGxwpMqf-Jx1pSEowFvuYwCBMK02Cu1HMk_pnQCWpcgJRwX_X4rHUWxtoa-RobSQLf2b2WYXCOA2tHTsDLCT1Eut4-iUw5IkIusDGsmfK2Lzq0Hmn1zTOfacmhnaQkkyj9pcA",
-  eniac:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDqQ36E9ZET804qYuj0ieE3DikQb2ugMgfTvNuKiVpCFyD44S25GSXe0R2KRvL7hojLEInC8KPyu9wu7s9PyvcEJLwoTQ8vKvXaOcCFqtlSnE1W_MQVZrGBMPNo8d5brBbU5lVCJDuHt_2dgXG0oa1OWSQ6FT6qw6QKrx9c97_lYBKruvwSm94c-fhB4VvRC2oiTK4giYJL22HL-2yTc9mIdvOp9w-vTgEPfg2Liw",
-  ch1:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuACATDIAsA1jPUd106GfOFltoPS0xLwtcxOuiB9ElEuxY53995n-lb-6pESfpPpQh4ADvxPhsGoB8huP_DmJneCMs61Y3LEMPxcXCE3jZ8xriAfjAXSYxq4qcl5zXcAjef_VWYdCJC2_I0MoyUCcAXTBBcQUkCWINKuNtVdobQZooAacUh9FFVptyazK-TQJWkni_kD2ws5je3yCcYA-V9RQ0AcUnzllETrMjQRUA",
-  ch2:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuAOPQrmHXAh3X-TjEZ9ER06QXXDMa6Gv03l8HMuVcL3CdXnIQj2hqD8T7L4VqcwdcfvtkJQ4go7gqV6JanZCYMquJnHQWlp2W_-HlRU_76qX5cr0y8it_YSyW00ZFmnMqC_InflxrlDjEhfLp2o9jbfZlej7X2VBj8AZCDY1WqdRYiq7vat9IPadYBxls40SnDqMggN169qq5TlCIh2HzBq4jEMeXqBqUTrC3na1A",
-  ch3:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCfUHffzeYiYh6BWZyIMGXPMwTlnT-m32Cmd8c8BKmy4GRQoyIxnn6yRFHiJ-enPtawi6KgO7HohM_V5DhFn8LQLLyUMm0nDqs5F0kAUMldMifAENoD0VBkcBehmAjb0IKe_XnX96iSUzzSG_MHLJIuWxCwVMIOU4GC6lliF53oOus1fmbedfoXV2CZSyVTvbgR3d0ed1donjkG6Z2mmV8WDu2jgkxfwr8yoUjlTw",
-  ch4:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBeFCPXxy0uPUu-uOhzioSWbX3HfM7VEpaFnx87cVm89YIltY3pNil7VAAop6vhDyJlSJpfzicphBXAvLO0csF521vHcEBmIuYf8DQHLwUfsWoXNZAqCXwaJs_4m_CEnJKBdHHRukXw8nLf5_sd7ZZaz3iuypT_2RWOcz1BGaIWJYoy-5SMgMXW3SmzDRc_pg2ErveYSCMKt425cAlYcQ4gr3zMk02omw1B1SWEHw",
-  ch5:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBytfhuwqZ-ZsZc8IkFXO_CNQsi-K-x1OtoODRSRj_KesrydNmhrRaimuM2YuNcR4Cap1xdL9LdyDjZ9pkGu_wmB6de64010fVy2oA-rWPHJzf6_alhr3u1aRDSgZEv5GT57EVftNl0xyVXEhxMG2qB0AHekiv5BXPoQ4p3vpOe5NmNitYKmV6P6YShoNhhBikvS2ArkxJAI_ZRO58o8SJaRDoXjK7j7GD_qYgLOQ",
-};
+import { ROUTES, CHAPTER_START } from "../../routes.js";
 
 const NAV = [
-  { path: "exhibition-home", label: "HOME" },
-  { path: "curatorial-journey", label: "JOURNEY" },
-  { path: "chapter-index", label: "CHAPTERS" },
-  { path: "archive-sources", label: "SOURCES" },
+  { label: "HOME", to: ROUTES.home },
+  { label: "JOURNEY", to: ROUTES.home },
+  { label: "CHAPTERS", to: ROUTES.home },
+  { label: "SOURCES", to: ROUTES.home },
 ];
 
+// colour of the small bold caption under each hero figure
+const FIG_COLORS = ["c-tertiary", "c-secondary", "c-primary"];
+
 /**
- * RewindHome
- * @param {string}   activePath   - currently active nav path
- * @param {function} onNavigate   - called with a route key, e.g. "chapter-01"
+ * RewindHome - page 01 of the journey (Chapter 01) and the journey map.
+ * Its figures and chapter cards come from the mock API (artifacts/1).
  */
-export default function RewindHome({
-  activePath = "exhibition-home",
-  onNavigate = () => {},
-}) {
+export default function RewindHome() {
   const [lang, setLang] = useState("EN");
+  const [page, setPage] = useState({});
+  const [error, setError] = useState("");
   const journeyRef = useRef(null);
 
-  const go = (path) => (e) => {
-    e.preventDefault();
-    onNavigate(path);
-  };
+  // get the data of this page from the mock API
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://6b074b9758419b87a4381ec0.mockapi.io/api/v1/artifacts/1"
+        );
+        if (!response.ok) throw new Error("API error: " + response.status);
+        const data = await response.json();
+        setPage(data);
+      } catch (err) {
+        setError(err.message);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // the list of records of this page (empty until the data arrives)
+  const items = page.records || [];
+  const figures = items.filter((i) => i.type === "hero-figure");
+  const cards = items.filter((i) => i.type === "chapter-card");
+
+  // cards[0] is Chapter 01 ... cards[4] is Chapter 05
+  const [ch1, ch2, ch3, ch4, ch5] = cards;
 
   const scrollToJourney = (e) => {
     e.preventDefault();
@@ -54,23 +59,22 @@ export default function RewindHome({
       {/* ================= HEADER ================= */}
       <header className="rw-header">
         <div className="rw-header__inner">
-          <a className="rw-logo" href="#" onClick={go("exhibition-home")}>
+          <Link className="rw-logo" to={ROUTES.home}>
             <span>◀◀</span>REWIND
-          </a>
+          </Link>
 
           <div className="rw-header__right">
             <nav className="rw-nav mono-label">
               {NAV.map((item, i) => (
-                <span key={item.path} style={{ display: "contents" }}>
+                <span key={item.label} style={{ display: "contents" }}>
                   {i > 0 && <span className="dot mono-cap">·</span>}
-                  <a
-                    href="#"
-                    className={activePath === item.path ? "is-active" : ""}
-                    aria-current={activePath === item.path ? "page" : undefined}
-                    onClick={go(item.path)}
+                  <Link
+                    to={item.to}
+                    className={item.label === "HOME" ? "is-active" : ""}
+                    aria-current={item.label === "HOME" ? "page" : undefined}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </span>
               ))}
             </nav>
@@ -97,6 +101,7 @@ export default function RewindHome({
       </header>
 
       <main className="rw-main">
+        {error && <p role="alert">{error}</p>}
         {/* ================= SCENE A: HERO ================= */}
         <section className="rw-hero">
           <div className="rw-hero__scrim" />
@@ -160,29 +165,19 @@ export default function RewindHome({
 
             {/* Giant wordmark + artifacts */}
             <div className="rw-wordmark">
-              <figure className="rw-fig rw-fig--1" style={{ margin: 0 }}>
-                <img src={IMG.pascaline} alt="Pascaline 1642 mechanical calculator" />
-                <div className="cap">
-                  <span>FIG. 01 — PASCALINE (1642)</span>
-                  <b className="c-tertiary">BRASS / WOOD</b>
-                </div>
-              </figure>
-
-              <figure className="rw-fig rw-fig--2" style={{ margin: 0 }}>
-                <img src={IMG.punchCard} alt="Tabulating punched card specimen" />
-                <div className="cap">
-                  <span>FIG. 02 — TABULATING SPECIMEN</span>
-                  <b className="c-secondary">80-COL</b>
-                </div>
-              </figure>
-
-              <figure className="rw-fig rw-fig--3" style={{ margin: 0 }}>
-                <img src={IMG.eniac} alt="ENIAC vacuum tube computer installation" />
-                <div className="cap">
-                  <span>FIG. 03 — ENIAC MAIN FRAME (1946)</span>
-                  <b className="c-primary">PHILADELPHIA, PA</b>
-                </div>
-              </figure>
+              {figures.map((figure, i) => (
+                <figure
+                  key={figure.title}
+                  className={`rw-fig rw-fig--${i + 1}`}
+                  style={{ margin: 0 }}
+                >
+                  <img src={figure.image} alt={figure.description} />
+                  <div className="cap">
+                    <span>{figure.title}</span>
+                    <b className={FIG_COLORS[i]}>{figure.input}</b>
+                  </div>
+                </figure>
+              ))}
 
               <div className="rw-wordmark__letters" aria-label="REWIND">
                 <span>R</span>
@@ -270,30 +265,27 @@ export default function RewindHome({
               <div className="rw-map__stops">
                 {/* 01 */}
                 <div className="rw-row rw-row--1">
-                  <a className="rw-card rw-card--white" href="#" onClick={go("chapter-01")}>
+                  <Link className="rw-card rw-card--white" to={CHAPTER_START["chapter-01"]}>
                     <div className="rw-card__top mono-cap">
-                      <span className="rw-card__tag"><i /> CHAPTER 01</span>
-                      <span>FROM 1642 // MECHANICAL COMPUTATION</span>
+                      <span className="rw-card__tag"><i /> {ch1?.input}</span>
+                      <span>{ch1?.year}</span>
                     </div>
                     <div className="rw-card__grid">
                       <div className="rw-card__img">
-                        <img src={IMG.ch1} alt="Mechanical cog calculator" />
+                        <img src={ch1?.image} alt="Mechanical cog calculator" />
                       </div>
                       <div className="rw-card__text">
                         <div>
-                          <h3 className="rw-card__title">THE ORIGIN</h3>
-                          <p className="rw-card__desc">
-                            From brass gears to the first electronic computers. How
-                            pure mechanics paved the way for automated calculation.
-                          </p>
+                          <h3 className="rw-card__title">{ch1?.title}</h3>
+                          <p className="rw-card__desc">{ch1?.description}</p>
                         </div>
                         <div className="rw-card__foot">
-                          <span className="rw-card__count c-tertiary">14 ARTIFACTS</span>
+                          <span className="rw-card__count c-tertiary">{ch1?.process}</span>
                           <span className="rw-card__go ui-action">ENTER →</span>
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 </div>
 
                 {/* 02 */}
@@ -303,128 +295,112 @@ export default function RewindHome({
                       <i />
                       <span>ACTIVE SPOTLIGHT: INTEL 4004 (1971)</span>
                     </div>
-                    <a className="rw-card rw-card--dark" href="#" onClick={go("chapter-02")}>
+                    <Link className="rw-card rw-card--dark" to={CHAPTER_START["chapter-02"]}>
                       <div className="rw-card__top mono-cap">
-                        <span className="rw-card__tag"><i /> CHAPTER 02</span>
-                        <span>FROM 1947 // SOLID-STATE REVOLUTION</span>
+                        <span className="rw-card__tag"><i /> {ch2?.input}</span>
+                        <span>{ch2?.year}</span>
                       </div>
                       <div className="rw-card__grid">
                         <div className="rw-card__img">
-                          <img src={IMG.ch2} alt="First transistor specimen" />
+                          <img src={ch2?.image} alt="First transistor specimen" />
                         </div>
                         <div className="rw-card__text">
                           <div>
-                            <h3 className="rw-card__title">THE HARDWARE REVOLUTION</h3>
-                            <p className="rw-card__desc">
-                              How computers shrank from cavernous rooms to fingertips.
-                              Transistors, silicon planar dies, and monolithic
-                              integrated microprocessors.
-                            </p>
+                            <h3 className="rw-card__title">{ch2?.title}</h3>
+                            <p className="rw-card__desc">{ch2?.description}</p>
                           </div>
                           <div className="rw-card__foot">
-                            <span className="rw-card__count">22 ARTIFACTS</span>
+                            <span className="rw-card__count">{ch2?.process}</span>
                             <span className="rw-card__go ui-action">ENTER NOW →</span>
                           </div>
                         </div>
                       </div>
-                    </a>
+                    </Link>
                   </div>
                 </div>
 
                 {/* 03 */}
                 <div className="rw-row rw-row--3">
-                  <a className="rw-card rw-card--grey" href="#" onClick={go("chapter-03")}>
+                  <Link className="rw-card rw-card--grey" to={CHAPTER_START["chapter-03"]}>
                     <div className="rw-card__top mono-cap">
-                      <span className="rw-card__tag"><i /> CHAPTER 03</span>
-                      <span>FROM 1940s // ABSTRACTION &amp; SYNTAX</span>
+                      <span className="rw-card__tag"><i /> {ch3?.input}</span>
+                      <span>{ch3?.year}</span>
                     </div>
                     <div className="rw-card__grid">
                       <div className="rw-card__img">
-                        <img src={IMG.ch3} alt="Early programming code sheets and punch cards" />
+                        <img src={ch3?.image} alt="Early programming code sheets and punch cards" />
                       </div>
                       <div className="rw-card__text">
                         <div>
-                          <h3 className="rw-card__title">THE LANGUAGE OF MACHINES</h3>
-                          <p className="rw-card__desc">
-                            How humans learned to give machines instructions. From
-                            binary wiring looms to assembly codes, high-level
-                            compilers, and human interfaces.
-                          </p>
+                          <h3 className="rw-card__title">{ch3?.title}</h3>
+                          <p className="rw-card__desc">{ch3?.description}</p>
                         </div>
                         <div className="rw-card__foot">
-                          <span className="rw-card__count">18 ARTIFACTS</span>
+                          <span className="rw-card__count">{ch3?.process}</span>
                           <span className="rw-card__go ui-action">ENTER →</span>
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 </div>
 
                 {/* 04 */}
                 <div className="rw-row rw-row--4">
-                  <a className="rw-browser" href="#" onClick={go("chapter-04")}>
+                  <Link className="rw-browser" to={CHAPTER_START["chapter-04"]}>
                     <div className="rw-browser__bar">
                       <div className="rw-browser__dots"><i /><i /><i /></div>
                       <span className="rw-browser__url">
                         http://info.cern.ch/hypertext/WWW/TheProject.html
                       </span>
-                      <span className="rw-browser__ch">CHAPTER 04</span>
+                      <span className="rw-browser__ch">{ch4?.input}</span>
                     </div>
                     <div className="rw-browser__body">
                       <div className="rw-card__grid">
                         <div className="rw-card__img">
-                          <img src={IMG.ch4} alt="First World Wide Web browser at CERN" />
+                          <img src={ch4?.image} alt="First World Wide Web browser at CERN" />
                         </div>
                         <div className="rw-card__text">
                           <div>
-                            <span className="rw-browser__era">FROM 1969 // GLOBAL NETWORKS</span>
-                            <h3 className="rw-card__title">THE CONNECTED WORLD</h3>
-                            <p className="rw-card__desc">
-                              Computers come home, then connect the planet. ARPANET
-                              packets, hyperlinking protocols, and personal computing
-                              terminals.
-                            </p>
+                            <span className="rw-browser__era">{ch4?.year}</span>
+                            <h3 className="rw-card__title">{ch4?.title}</h3>
+                            <p className="rw-card__desc">{ch4?.description}</p>
                           </div>
                           <div className="rw-card__foot">
-                            <span className="rw-card__count c-secondary">31 ARTIFACTS</span>
+                            <span className="rw-card__count c-secondary">{ch4?.process}</span>
                             <span className="rw-card__go ui-action">ENTER →</span>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 </div>
 
                 {/* 05 */}
                 <div className="rw-row rw-row--5">
-                  <a className="rw-card rw-card--glow" href="#" onClick={go("chapter-05")}>
+                  <Link className="rw-card rw-card--glow" to={CHAPTER_START["chapter-05"]}>
                     <div className="glow" />
                     <div className="inner">
                       <div className="rw-card__top mono-cap">
-                        <span className="rw-card__tag"><i /> CHAPTER 05</span>
-                        <span>FROM 1950 // GENERATIVE &amp; NEURAL HORIZONS</span>
+                        <span className="rw-card__tag"><i /> {ch5?.input}</span>
+                        <span>{ch5?.year}</span>
                       </div>
                       <div className="rw-card__grid">
                         <div className="rw-card__img">
-                          <img src={IMG.ch5} alt="Alan Turing 1950 paper Mind journal" />
+                          <img src={ch5?.image} alt="Alan Turing 1950 paper Mind journal" />
                         </div>
                         <div className="rw-card__text">
                           <div>
-                            <h3 className="rw-card__title">THE INTELLIGENT ERA</h3>
-                            <p className="rw-card__desc">
-                              Machines that learn from examples rather than explicit
-                              rules. From Turing’s imitation game and perceptrons to
-                              transformer models shaping contemporary thought.
-                            </p>
+                            <h3 className="rw-card__title">{ch5?.title}</h3>
+                            <p className="rw-card__desc">{ch5?.description}</p>
                           </div>
                           <div className="rw-card__foot">
-                            <span className="rw-card__count">19 ARTIFACTS</span>
+                            <span className="rw-card__count">{ch5?.process}</span>
                             <span className="rw-card__go ui-action">ENTER GALLERY →</span>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -454,10 +430,10 @@ export default function RewindHome({
               <span className="sep">///</span>
               <span className="rw-dispatch__lead">Ready to step into the past?</span>
             </div>
-            <a className="rw-btn rw-btn--next ui-action" href="#" onClick={go("chapter-01")}>
+            <Link className="rw-btn rw-btn--next ui-action" to={ROUTES.ch1Page2}>
               <span>NEXT: 01 BEFORE THE COMPUTER</span>
               <span>→</span>
-            </a>
+            </Link>
           </div>
         </section>
       </main>
