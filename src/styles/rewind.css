@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@100..900&family=DM+Sans:wght@100..900&family=EB+Garamond:wght@100..900&family=Space+Mono:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+
+@import "tailwindcss";
+
+/* ---------- Design tokens (من tailwind.config في الكود الأصلي) ---------- */
+@theme {
+  /* Colors */
+  --color-on-secondary-fixed: #001848;
+  --color-surface-container-highest: #e3e2df;
+  --color-secondary-fixed: #dae2ff;
+  --color-tertiary-container: #480a00;
+  --color-primary-fixed-dim: #bbc8d9;
+  --color-outline: #74777c;
+  --color-surface-container-low: #f4f3f0;
+  --color-surface-container-lowest: #ffffff;
+  --color-tertiary-fixed: #ffdad2;
+  --color-tertiary: #200200;
+  --color-surface-container-high: #e9e8e5;
+  --color-on-secondary-container: #fefcff;
+  --color-on-error: #ffffff;
+  --color-tertiary-fixed-dim: #ffb4a2;
+  --color-secondary: #0954cb;
+  --color-outline-variant: #c4c6cc;
+  --color-surface-variant: #e3e2df;
+  --color-surface-container: #efeeeb;
+  --color-on-primary-fixed-variant: #3c4856;
+  --color-inverse-primary: #bbc8d9;
+  --color-on-surface: #1a1c1a;
+  --color-surface-tint: #535f6e;
+  --color-on-primary-container: #7e8a9b;
+  --color-inverse-on-surface: #f2f1ee;
+  --color-on-primary: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-error: #ba1a1a;
+  --color-background: #faf9f6;
+  --color-primary-container: #172330;
+  --color-on-tertiary-fixed: #3c0700;
+  --color-on-background: #1a1c1a;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-fixed-variant: #0040a1;
+  --color-on-tertiary-fixed-variant: #8a1c00;
+  --color-secondary-fixed-dim: #b2c5ff;
+  --color-on-surface-variant: #44474c;
+  --color-on-error-container: #93000a;
+  --color-secondary-container: #366ee5;
+  --color-on-primary-fixed: #101c29;
+  --color-primary-fixed: #d7e4f6;
+  --color-primary: #020c19;
+  --color-on-tertiary: #ffffff;
+  --color-surface-dim: #dbdad7;
+  --color-surface-bright: #faf9f6;
+  --color-surface: #faf9f6;
+  --color-on-tertiary-container: #ed5833;
+  --color-inverse-surface: #2f312f;
+
+  /* Spacing */
+  --spacing-space-xl: 8rem;
+  --spacing-space-md: 1.5rem;
+  --spacing-space-xs: 0.5rem;
+  --spacing-space-sm: 1rem;
+  --spacing-space-lg: 2.5rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-margin: 5rem;
+
+  /* Font families */
+  --font-display-ch04-05: "Archivo Narrow", sans-serif;
+  --font-display-ch04-05-mobile: "Archivo Narrow", sans-serif;
+  --font-ui-action: "Space Mono", monospace;
+  --font-curatorial-lead: "DM Sans", sans-serif;
+  --font-curatorial-body: "DM Sans", sans-serif;
+  --font-display-ch01-mobile: "EB Garamond", serif;
+  --font-display-ch01: "EB Garamond", serif;
+  --font-museum-label-mono: "Space Mono", monospace;
+  --font-display-ch03: "DM Sans", sans-serif;
+  --font-headline-accent-ch05: "EB Garamond", serif;
+  --font-display-ch02: "Archivo Narrow", sans-serif;
+  --font-display-ch02-mobile: "Archivo Narrow", sans-serif;
+  --font-display-ch03-mobile: "DM Sans", sans-serif;
+  --font-museum-caption-mono: "Space Mono", monospace;
+
+  /* Type scale */
+  --text-display-ch04-05: 5.5rem;
+  --text-display-ch04-05--line-height: 5.25rem;
+  --text-display-ch04-05--letter-spacing: -0.03em;
+  --text-display-ch04-05--font-weight: 700;
+
+  --text-display-ch04-05-mobile: 2.75rem;
+  --text-display-ch04-05-mobile--line-height: 3rem;
+  --text-display-ch04-05-mobile--letter-spacing: -0.02em;
+  --text-display-ch04-05-mobile--font-weight: 700;
+
+  --text-ui-action: 0.8125rem;
+  --text-ui-action--line-height: 1rem;
+  --text-ui-action--letter-spacing: 0.08em;
+  --text-ui-action--font-weight: 700;
+
+  --text-curatorial-lead: 1.375rem;
+  --text-curatorial-lead--line-height: 2.125rem;
+  --text-curatorial-lead--letter-spacing: -0.01em;
+  --text-curatorial-lead--font-weight: 400;
+
+  --text-curatorial-body: 1.125rem;
+  --text-curatorial-body--line-height: 1.875rem;
+  --text-curatorial-body--letter-spacing: -0.01em;
+  --text-curatorial-body--font-weight: 400;
+
+  --text-display-ch01-mobile: 2.75rem;
+  --text-display-ch01-mobile--line-height: 3rem;
+  --text-display-ch01-mobile--letter-spacing: -0.01em;
+  --text-display-ch01-mobile--font-weight: 400;
+
+  --text-display-ch01: 5.5rem;
+  --text-display-ch01--line-height: 5.75rem;
+  --text-display-ch01--letter-spacing: -0.02em;
+  --text-display-ch01--font-weight: 400;
+
+  --text-museum-label-mono: 0.8125rem;
+  --text-museum-label-mono--line-height: 1.25rem;
+  --text-museum-label-mono--letter-spacing: 0.04em;
+  --text-museum-label-mono--font-weight: 400;
+
+  --text-display-ch03: 4.25rem;
+  --text-display-ch03--line-height: 4.5rem;
+  --text-display-ch03--letter-spacing: -0.02em;
+  --text-display-ch03--font-weight: 500;
+
+  --text-headline-accent-ch05: 2.25rem;
+  --text-headline-accent-ch05--line-height: 2.75rem;
+  --text-headline-accent-ch05--letter-spacing: 0.01em;
+  --text-headline-accent-ch05--font-weight: 400;
+
+  --text-display-ch02: 5rem;
+  --text-display-ch02--line-height: 5.25rem;
+  --text-display-ch02--letter-spacing: 0.06em;
+  --text-display-ch02--font-weight: 700;
+
+  --text-display-ch02-mobile: 2.5rem;
+  --text-display-ch02-mobile--line-height: 2.75rem;
+  --text-display-ch02-mobile--letter-spacing: 0.03em;
+  --text-display-ch02-mobile--font-weight: 700;
+
+  --text-display-ch03-mobile: 2.25rem;
+  --text-display-ch03-mobile--line-height: 2.5rem;
+  --text-display-ch03-mobile--letter-spacing: -0.01em;
+  --text-display-ch03-mobile--font-weight: 500;
+
+  --text-museum-caption-mono: 0.75rem;
+  --text-museum-caption-mono--line-height: 1.125rem;
+  --text-museum-caption-mono--letter-spacing: 0.03em;
+  --text-museum-caption-mono--font-weight: 400;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 400;
+}
