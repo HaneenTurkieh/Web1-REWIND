@@ -1,41 +1,6 @@
 import { Link } from 'react-router'
 
-const milestones = [
-    {
-        year: '1971',
-        type: 'COMMERCIAL DEBUT',
-        title: 'BUSICOM 141-PF CALCULATOR',
-        image: '/images/chapter-02/busicom.jpg',
-        alt: 'Busicom 141-PF electronic printing calculator',
-        description: 'The calculator project that motivated the development of Intel’s groundbreaking 4004 chipset.'
-    },
-    {
-        year: '1971',
-        type: 'ARCHITECTURAL LEAP',
-        title: 'INTEL 4004',
-        image: '/images/chapter-02/intel-4004.jpg',
-        alt: 'Intel C4004 microprocessor in ceramic packaging',
-        description: 'A commercially available 4-bit processor, bringing a complete CPU together on one chip.'
-    },
-    {
-        year: '1975',
-        type: 'HOBBYIST SPARK',
-        title: 'MITS ALTAIR 8800',
-        image: '/images/chapter-02/altair.jpg',
-        alt: 'MITS Altair 8800 computer with front-panel switches',
-        description: 'An influential computer kit built around the Intel 8080 that helped ignite the microcomputer movement.'
-    },
-    {
-        year: '1977',
-        type: 'PERSONAL COMPUTING',
-        title: 'APPLE II',
-        image: '/images/chapter-02/apple-ii.jpg',
-        alt: 'Apple II personal computer with keyboard and display',
-        description: 'A microprocessor-based personal computer that helped make computing accessible to more people.'
-    }
-]
-
-function MicroprocessorMilestones() {
+function MicroprocessorMilestones({ milestones = [] }) {
     return (
         <section className="mp-history" aria-labelledby="mp-history-heading">
             <div className="mp-section-inner">
@@ -57,10 +22,10 @@ function MicroprocessorMilestones() {
 
                     <div className="mp-history-cards">
                         {milestones.map(item => (
-                            <article className="mp-history-card" key={item.title}>
-                                <img src={item.image} alt={item.alt} loading="lazy" />
+                            <article className="mp-history-card" key={item.id}>
+                                <img src={item.image} alt={item.title} loading="lazy" />
                                 <div className="mp-history-meta">
-                                    <span>{item.type}</span>
+                                    <span>{item.input}</span>
                                     <span>{item.year}</span>
                                 </div>
                                 <h3>{item.title}</h3>

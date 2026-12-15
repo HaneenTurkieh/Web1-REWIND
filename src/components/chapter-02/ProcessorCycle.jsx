@@ -1,29 +1,11 @@
 import { useState } from 'react'
 
-const steps = [
-    {
-        number: '01',
-        name: 'FETCH',
-        label: 'READ THE INSTRUCTION',
-        description: 'The processor retrieves the next instruction from memory so it knows what to work on.'
-    },
-    {
-        number: '02',
-        name: 'DECODE',
-        label: 'UNDERSTAND THE INSTRUCTION',
-        description: 'The control unit interprets the instruction and identifies which operation is required.'
-    },
-    {
-        number: '03',
-        name: 'EXECUTE',
-        label: 'PERFORM THE OPERATION',
-        description: 'The processor performs the operation, such as arithmetic, comparing values, or moving data.'
-    }
-]
-
-function ProcessorCycle() {
+function ProcessorCycle({ steps = [] }) {
     // Select an instruction-cycle stage. Decode is selected initially.
     const [activeStep, setActiveStep] = useState(1)
+
+    if (!steps.length) return null
+    const currentStep = steps[activeStep] || steps[0]
 
     return (
         <section className="mp-cycle" aria-labelledby="mp-cycle-heading">
@@ -64,9 +46,9 @@ function ProcessorCycle() {
                 <div className="mp-cycle-detail" aria-live="polite">
                     <span className="mp-cycle-detail-icon" aria-hidden="true">◈</span>
                     <div>
-                        <p>ACTIVE OPERATION / {steps[activeStep].number}</p>
-                        <strong>{steps[activeStep].name}</strong>
-                        <span> — {steps[activeStep].description}</span>
+                        <p>ACTIVE OPERATION / {currentStep.number}</p>
+                        <strong>{currentStep.name}</strong>
+                        <span> — {currentStep.description}</span>
                     </div>
                 </div>
             </div>

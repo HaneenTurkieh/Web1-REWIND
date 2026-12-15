@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import HardwareNavbar from '../../components/chapter-02/HardwareNavbar'
 import HardwareFooter from '../../components/chapter-02/HardwareFooter'
 import ProcessorCycle from '../../components/chapter-02/ProcessorCycle'
@@ -7,6 +8,33 @@ import '../../styles/chapter-02/hardware.css'
 import '../../styles/chapter-02/microprocessor.css'
 
 function Microprocessor() {
+    const [items, setItems] = useState([])
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await fetch('https://6b07db9358419b87a438af78.mockapi.io/api/v1/artifacts?chapterId=02')
+                if (!response.ok) throw new Error('API error: ' + response.status)
+                const data = await response.json()
+                setItems(data.filter(item => String(item.pageId) === '05'))
+            } catch (err) {
+                setError(err.message)
+            }
+        }
+
+        fetchData()
+    }, [])
+
+    const hero = items.find(item => item.type === 'hero')
+    const milestones = items.filter(item => item.type === 'milestone')
+    const steps = items.filter(item => item.type === 'cycle').map(item => ({
+        number: item.year,
+        name: item.title,
+        label: item.input,
+        description: item.description
+    }))
+
     return (
         <div className="hardware-chapter mp-page">
             <HardwareNavbar />
@@ -17,27 +45,26 @@ function Microprocessor() {
             </div>
 
             <main>
+                {error && <p role="alert">{error}</p>}
                 {/* SECTION 01 — THE FIRST MICROPROCESSOR */}
                 <section className="mp-hero">
                     <div className="mp-hero-copy">
                         <p className="mp-eyebrow">1971 / MICROPROCESSOR MILESTONE</p>
                         <h1>A COMPUTER<br />ON A <span>CHIP.</span></h1>
                         <p className="mp-intro">
-                            Conceived for a Japanese electronic printing
-                            calculator, the Intel 4004 placed a complete
-                            central processing unit onto a single silicon chip.
+                            {hero?.description}
                         </p>
 
                         <div className="mp-specs" aria-label="Intel 4004 specifications">
-                            <div><strong>4-BIT</strong><small>CPU ARCHITECTURE</small></div>
-                            <div><strong>2,300</strong><small>TRANSISTORS</small></div>
-                            <div><strong>1971</strong><small>INTRODUCED</small></div>
+                            <div><strong>{hero?.input}</strong><small>CPU ARCHITECTURE</small></div>
+                            <div><strong>{hero?.process}</strong><small>TRANSISTORS</small></div>
+                            <div><strong>{hero?.year}</strong><small>INTRODUCED</small></div>
                         </div>
                     </div>
 
                     <figure className="mp-chip-photo">
                         <img
-                            src="/images/chapter-02/intel-4004.jpg"
+                            src={hero?.image}
                             alt="Intel C4004 ceramic microprocessor with gold-plated pins"
                         />
                         <span className="mp-photo-label mp-photo-label-top">SPECIMEN 04 / INTEL 4004</span>
@@ -46,10 +73,10 @@ function Microprocessor() {
                 </section>
 
                 {/* SECTION 02 — INTERACTIVE INSTRUCTION CYCLE */}
-                <ProcessorCycle />
+                <ProcessorCycle steps={steps} />
 
                 {/* SECTION 03 — HISTORICAL MILESTONES */}
-                <MicroprocessorMilestones />
+                <MicroprocessorMilestones milestones={milestones} />
             </main>
 
             <HardwareFooter

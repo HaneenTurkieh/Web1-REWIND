@@ -1,7 +1,6 @@
-import { objects } from './embeddedObjects'
-
-function EmbeddedExplorer({ selectedObject, setSelectedObject }) {
+function EmbeddedExplorer({ objects = [], selectedObject, setSelectedObject }) {
     const selected = objects[selectedObject]
+    if (!selected) return null
 
     return (
         <section className="es-lab" id="embedded-explorer">

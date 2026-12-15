@@ -1,18 +1,43 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router'
 import HardwareNavbar from '../../components/chapter-02/HardwareNavbar'
 import HardwareFooter from '../../components/chapter-02/HardwareFooter'
 import EmbeddedExplorer from '../../components/chapter-02/EmbeddedExplorer'
-import { objects } from '../../components/chapter-02/embeddedObjects'
 
 import '../../styles/chapter-02/hardware.css'
 import '../../styles/chapter-02/embedded-systems.css'
 
 function EmbeddedSystems() {
+    const [items, setItems] = useState([])
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await fetch('https://6b07db9358419b87a438af78.mockapi.io/api/v1/artifacts?chapterId=02')
+                if (!response.ok) throw new Error('API error: ' + response.status)
+                const data = await response.json()
+                setItems(data.filter(item => String(item.pageId) === '06'))
+            } catch (err) {
+                setError(err.message)
+            }
+        }
+
+        fetchData()
+    }, [])
+
+    const objects = items.filter(item => item.type === 'device').map((item, index) => ({
+        ...item,
+        number: String(index + 1).padStart(2, '0'),
+        name: item.title,
+        type: item.year,
+        alt: item.title
+    }))
+
     // The chosen object also updates the input, process, and output examples.
     const [selectedObject, setSelectedObject] = useState(0)
     const [activeStep, setActiveStep] = useState(1)
-    const currentObject = objects[selectedObject]
+    const currentObject = objects[selectedObject] || {}
     const steps = [
         {
             number: '01',
@@ -50,6 +75,7 @@ function EmbeddedSystems() {
             </div>
 
             <main>
+                {error && <p role="alert">{error}</p>}
                 {/* SECTION 01 — An editorial introduction, with no image files needed */}
                 <section className="es-hero">
                     <div className="es-shell es-hero-grid">
@@ -93,7 +119,7 @@ function EmbeddedSystems() {
                 </section>
 
                 {/* SECTION 02 — Interactive everyday objects */}
-                <EmbeddedExplorer selectedObject={selectedObject} setSelectedObject={setSelectedObject} />
+                <EmbeddedExplorer objects={objects} selectedObject={selectedObject} setSelectedObject={setSelectedObject} />
 
                 {/* SECTION 03 — The principle behind embedded devices */}
                 <section className="es-blueprint">

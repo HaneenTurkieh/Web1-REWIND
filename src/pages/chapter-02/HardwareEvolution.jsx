@@ -1,45 +1,41 @@
 import HardwareNavbar from '../../components/chapter-02/HardwareNavbar'
 import HardwareFooter from '../../components/chapter-02/HardwareFooter'
 import '../../styles/chapter-02/hardware.css'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import HardwareClosing from '../../components/chapter-02/HardwareClosing'
 
 // Images from public/images/chapter-02/
 const vacuumTubeImg = '/images/chapter-02/img1.png'
-const exhibitVacuumImg = '/images/chapter-02/The%20vacuum.png'
-const transistorImg = '/images/chapter-02/The%20transistor.png'
-const integratedCircuitImg = '/images/chapter-02/IC.png'
-
-
-
-const artifactDetails = {
-    vacuum: {
-        title: 'VACUUM TUBE — EARLY COMPUTING',
-        description:
-            'Vacuum tubes controlled electrical signals and served as switches in early electronic computers. They enabled fast computation but consumed considerable power and generated heat.'
-    },
-
-    transistor: {
-        title: 'TRANSISTOR — 1947',
-        description:
-            'Invented at Bell Laboratories, the transistor replaced many vacuum-tube functions with semiconductor technology. It was smaller, more efficient, more reliable, and helped transform electronic computing.'
-    },
-
-    circuit: {
-        title: 'INTEGRATED CIRCUIT — 1958–1959',
-        description:
-            'Integrated circuits combined multiple electronic components in a compact device. Pioneering work by Jack Kilby and Robert Noyce laid the foundations for increasingly complex computer chips.'
-    }
-}
-
 function HardwareEvolution() {
+  const [items, setItems] = useState([])
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+      const fetchData = async () => {
+          try {
+              const response = await fetch('https://6b07db9358419b87a438af78.mockapi.io/api/v1/artifacts?chapterId=02')
+              if (!response.ok) throw new Error('API error: ' + response.status)
+              const data = await response.json()
+              setItems(data.filter(item => String(item.pageId) === '04'))
+          } catch (err) {
+              setError(err.message)
+          }
+      }
+
+      fetchData()
+  }, [])
+
+  const artifacts = items.filter(item => item.type === 'artifact')
+  const vacuum = artifacts.find(item => String(item.id) === '1')
+  const transistor = artifacts.find(item => String(item.id) === '2')
+  const circuit = artifacts.find(item => String(item.id) === '3')
 
   // Remember which artifact the visitor selected
   const [selectedArtifact, setSelectedArtifact] = useState(null)
 
   // Get the information for the selected artifact
   const selectedInfo = selectedArtifact
-    ? artifactDetails[selectedArtifact]
+    ? ({ vacuum, transistor, circuit })[selectedArtifact]
     : null
 
   // Select an artifact, or deselect it when clicked again
@@ -67,6 +63,7 @@ function HardwareEvolution() {
       </div>
 
       <main>
+        {error && <p role="alert">{error}</p>}
         <div className="hero">
           <div className="hero-content">
             <p>FROM GLASS TO SILICON</p>
@@ -114,9 +111,9 @@ function HardwareEvolution() {
               onClick={() => selectArtifact('vacuum')}
               onKeyDown={(event) => handleArtifactKeyDown(event, 'vacuum')}
             >
-              <img src={exhibitVacuumImg} alt="The Vacuum Tube" />
-              <h3>01 - THE VACUUM TUBE</h3>
-              <p>EARLY ELECTRONIC COMPUTING</p>
+              <img src={vacuum?.image} alt="The Vacuum Tube" />
+              <h3>{vacuum?.title}</h3>
+              <p>{vacuum?.year}</p>
               {/* Vacuum tubes controlled electrical signals and served as switches in early electronic computers. They enabled fast computation but consumed considerable power and generated heat. */}
             </div>
 
@@ -131,9 +128,9 @@ function HardwareEvolution() {
               onClick={() => selectArtifact('transistor')}
               onKeyDown={(event) => handleArtifactKeyDown(event, 'transistor')}
             >
-              <img src={transistorImg} alt="The Transistor" />
-              <h3>02 - THE TRANSISTOR</h3>
-              <p>1947 / BELL LABORATORIES</p>
+              <img src={transistor?.image} alt="The Transistor" />
+              <h3>{transistor?.title}</h3>
+              <p>{transistor?.year}</p>
               {/* The transistor replaced bulky vacuum-tube functions with semiconductor technology. Smaller, more efficient, and more reliable, it marked a turning point in electronics. */}
             </div>
 
@@ -148,9 +145,9 @@ function HardwareEvolution() {
               onClick={() => selectArtifact('circuit')}
               onKeyDown={(event) => handleArtifactKeyDown(event, 'circuit')}
             >
-              <img src={integratedCircuitImg} alt="The Integrated Circuit" />
-              <h3>03 — THE INTEGRATED CIRCUIT</h3>
-              <p>1958-1959 / THE NEXT BREAKTHROUGH</p>
+              <img src={circuit?.image} alt="The Integrated Circuit" />
+              <h3>{circuit?.title}</h3>
+              <p>{circuit?.year}</p>
               {/* Integrated circuits brought multiple electronic components together into a compact device. Pioneering work by Jack Kilby and Robert Noyce laid the foundations for increasingly complex chips. */}
             </div>
           </div>
