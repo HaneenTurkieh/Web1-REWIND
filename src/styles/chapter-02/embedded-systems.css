@@ -1,0 +1,724 @@
+/* CHAPTER 02 — PAGE 06 / FIELD LAB
+   Kept separate from hardware.css and microprocessor.css.
+   Uses plain CSS: selectors, Flexbox, Grid, colours and media queries.
+*/
+
+.hardware-chapter.es-page {
+    background-color: #F3F2EA;
+    color: #162D2B;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.es-page *,
+.es-page *::before,
+.es-page *::after {
+    box-sizing: border-box;
+}
+
+.es-page .es-shell {
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 7%;
+    margin: 0 auto;
+}
+
+.es-page .es-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Navigation remains shared, with Page 06's own subtle colours. */
+.hardware-chapter.es-page .nav-header {
+    background-color: #F3F2EA;
+}
+
+.hardware-chapter.es-page .nav-header .ref a.active {
+    color: #B55D32;
+    text-decoration-color: #B55D32;
+}
+
+.hardware-chapter.es-page .chapter-indicator {
+    background-color: #DBE5DF;
+    border-top: 1px solid #C5D1C9;
+    border-bottom: 1px solid #C5D1C9;
+}
+
+.hardware-chapter.es-page .chapter-indicator #chapter-title,
+.hardware-chapter.es-page .chapter-indicator #chapter-progress {
+    color: #36534D;
+}
+
+.hardware-chapter.es-page .chapter-indicator #chapter-title::before {
+    color: #B55D32;
+}
+
+/* =========================================
+   01 — HERO / GREEN INSTRUMENT PANEL
+   ========================================= */
+
+.es-page .es-hero {
+    background-color: #102D2B;
+    color: #F3F2EA;
+    padding: 92px 0 110px;
+    overflow: hidden;
+}
+
+.es-page .es-hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 6%;
+    align-items: center;
+}
+
+.es-page .es-hero-text .es-label {
+    color: #F1A469;
+    margin-bottom: 26px;
+}
+
+.es-page .es-hero h1 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -2px;
+    margin: 0 0 29px;
+}
+
+.es-page .es-hero h1 span {
+    color: #F1A469;
+}
+
+.es-page .es-hero-description {
+    max-width: 520px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #CEDCD3;
+    margin: 0 0 38px;
+}
+
+.es-page .es-hero-link {
+    display: inline-block;
+    border: 1px solid #F1A469;
+    color: #102D2B;
+    background-color: #F1A469;
+    padding: 16px 22px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.es-page .es-hero-link:hover {
+    background-color: #F3F2EA;
+    border-color: #F3F2EA;
+}
+
+/* Circuit illustration: drawn entirely in CSS, no image dependency. */
+.es-page .es-circuit-panel {
+    border: 1px solid #678078;
+    background-color: #173D39;
+    min-height: 500px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.es-page .es-circuit-top,
+.es-page .es-circuit-bottom {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #BED6C7;
+    letter-spacing: 1px;
+}
+
+.es-page .es-circuit-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #56756C;
+}
+
+.es-page .es-circuit-top span:last-child {
+    color: #F1A469;
+}
+
+.es-page .es-circuit-stage {
+    flex: 1;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.es-page .es-circuit-ring {
+    position: absolute;
+    border: 1px solid #66877D;
+    border-radius: 50%;
+}
+
+.es-page .es-ring-one { width: 310px; height: 310px; }
+.es-page .es-ring-two { width: 250px; height: 250px; }
+.es-page .es-ring-three { width: 190px; height: 190px; border-color: #F1A469; }
+
+.es-page .es-circuit-chip {
+    width: 150px;
+    height: 150px;
+    border: 7px solid #F1A469;
+    background-color: #102D2B;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    box-shadow: 0 0 0 13px #29524C;
+}
+
+.es-page .es-circuit-chip small {
+    color: #D2E4D8;
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: .5px;
+}
+
+.es-page .es-circuit-chip strong {
+    color: #F1A469;
+    font-size: 50px;
+    font-family: 'Archivo', sans-serif;
+    line-height: 1.2;
+}
+
+.es-page .es-scan-point {
+    position: absolute;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #F3F2EA;
+    padding: 7px;
+    background: #29524C;
+    border: 1px solid #66877D;
+}
+
+.es-page .es-point-one { left: 5%; top: 20%; }
+.es-page .es-point-two { right: 5%; top: 31%; }
+.es-page .es-point-three { right: 14%; bottom: 13%; }
+
+.es-page .es-circuit-bottom {
+    text-align: center;
+    border-top: 1px solid #56756C;
+    padding-top: 17px;
+}
+
+.es-page .es-circuit-bottom span {
+    color: #F1A469;
+    margin: 0 16px;
+}
+
+/* =========================================
+   02 — INTERACTIVE FIELD LAB
+   ========================================= */
+
+.es-page .es-lab {
+    background: #F3F2EA;
+    padding: 98px 0 110px;
+}
+
+.es-page .es-lab-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.es-page .es-lab-heading .es-label {
+    color: #B55D32;
+    margin-bottom: 15px;
+}
+
+.es-page .es-lab-heading h2 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.07;
+    margin: 0;
+}
+
+.es-page .es-lab-heading h2 span {
+    color: #B55D32;
+}
+
+.es-page .es-lab-heading > p {
+    max-width: 345px;
+    margin: 0 0 6px;
+    color: #52635C;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.es-page .es-workbench {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    background-color: #D5DFD7;
+    border: 1px solid #BDCFC1;
+    min-height: 600px;
+}
+
+.es-page .es-device-list {
+    background-color: #183C37;
+    color: #EDEFE6;
+    padding: 25px 18px;
+}
+
+.es-page .es-panel-heading {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #AEC7B7;
+    padding: 0 12px 20px;
+    margin: 0;
+}
+
+.es-page .es-device {
+    width: 100%;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    text-align: left;
+    background-color: #214943;
+    border: 1px solid #41645A;
+    border-left: 4px solid transparent;
+    padding: 22px 13px;
+    margin-bottom: 11px;
+    color: #EDEFE6;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.es-page .es-device:hover {
+    background-color: #345C52;
+}
+
+.es-page .es-device-active {
+    border-left-color: #F1A469;
+    background-color: #345C52;
+}
+
+.es-page .es-device:focus-visible {
+    outline: 3px solid #F1A469;
+    outline-offset: 3px;
+}
+
+.es-page .es-device-number {
+    color: #F1A469;
+    font-family: 'Archivo', sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.es-page .es-device-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.es-page .es-device-title strong {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.es-page .es-device-title small {
+    color: #AFC8B9;
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.es-page .es-device-arrow {
+    font-size: 22px;
+    color: #F1A469;
+}
+
+.es-page .es-device-note {
+    margin: 50px 12px 0;
+    padding-top: 22px;
+    border-top: 1px solid #59766B;
+    color: #ACC9B5;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.es-page .es-live-display {
+    padding: 25px;
+    min-width: 0;
+}
+
+.es-page .es-live-header {
+    display: flex;
+    justify-content: space-between;
+    color: #28534A;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.es-page .es-live-header span:last-child {
+    color: #A1532C;
+}
+
+.es-page .es-display-photo {
+    position: relative;
+    background-color: #102D2B;
+    height: 340px;
+    overflow: hidden;
+    border: 3px solid #F3F2EA;
+    box-shadow: 0 10px 25px rgba(16, 45, 43, 0.14);
+}
+
+.es-page .es-display-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(0.83) contrast(1.08);
+}
+
+.es-page .es-display-stamp {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background-color: #102D2B;
+    color: #F3F2EA;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 10px 12px;
+}
+
+.es-page .es-display-description {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 22px 0;
+}
+
+.es-page .es-display-description h3 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 27px;
+    font-weight: 900;
+    margin: 0;
+    min-width: 185px;
+}
+
+.es-page .es-display-description p {
+    margin: 0;
+    color: #4E655A;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.es-page .es-signal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.es-page .es-signal-grid > div {
+    background-color: #EEF0E8;
+    border-top: 3px solid #A46A45;
+    min-height: 130px;
+    padding: 16px;
+}
+
+.es-page .es-signal-grid span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #A1532C;
+}
+
+.es-page .es-signal-grid p {
+    color: #263B36;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0 0;
+}
+
+/* =========================================
+   03 — PRINCIPLE / DATA FLOW
+   ========================================= */
+
+.es-page .es-blueprint {
+    background-color: #E1E9DF;
+    padding: 100px 0 110px;
+}
+
+.es-page .es-blueprint-heading .es-label {
+    color: #A1532C;
+    margin-bottom: 18px;
+}
+
+.es-page .es-blueprint-heading h2 {
+    color: #102D2B;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 0 0 20px;
+}
+
+.es-page .es-blueprint-heading > p:last-child {
+    color: #52665B;
+    font-size: 16px;
+    margin-bottom: 45px;
+}
+
+/* The three stages are now real interactive buttons. */
+.es-page .es-blueprint-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px;
+}
+
+.es-page .es-blueprint-step {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: left;
+    background-color: #F3F2EA;
+    color: #102D2B;
+    border: 1px solid #BFCCC0;
+    border-top: 5px solid #305E53;
+    padding: 28px;
+    min-height: 265px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background-color .2s ease, border-color .2s ease;
+}
+
+.es-page .es-blueprint-step:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -35px;
+    top: 45%;
+    color: #A1532C;
+    font-size: 28px;
+}
+
+.es-page .es-blueprint-step:hover {
+    background-color: #E8E8DE;
+}
+
+.es-page .es-blueprint-active {
+    background-color: #173C35;
+    color: #F3F2EA;
+    border-top-color: #F1A469;
+}
+
+.es-page .es-blueprint-active:hover {
+    background-color: #254C44;
+}
+
+.es-page .es-blueprint-step:focus-visible {
+    outline: 3px solid #F1A469;
+    outline-offset: 3px;
+}
+
+.es-page .es-blueprint-step > span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.es-page .es-blueprint-step .es-symbol {
+    display: block;
+    font-family: 'Archivo', sans-serif;
+    font-size: 50px;
+    margin: 20px 0 5px;
+    color: #A1532C;
+}
+
+.es-page .es-blueprint-active .es-symbol {
+    color: #F1A469;
+}
+
+.es-page .es-blueprint-step .es-stage-title {
+    display: block;
+    font-family: 'Archivo', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.es-page .es-blueprint-step .es-stage-description {
+    display: block;
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.es-page .es-blueprint-detail {
+    margin-top: 22px;
+    padding: 24px 28px;
+    border-left: 5px solid #B55D32;
+    background-color: #F3F2EA;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    min-height: 100px;
+}
+
+.es-page .es-blueprint-detail p {
+    flex-basis: 100%;
+    margin: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #A1532C;
+}
+
+.es-page .es-blueprint-detail strong {
+    font-family: 'Archivo', sans-serif;
+    font-size: 20px;
+}
+
+.es-page .es-blueprint-detail span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   04 — CHAPTER FINALE
+   ========================================= */
+
+.es-page .es-finale {
+    background-color: #F1A469;
+    color: #102D2B;
+    padding: 105px 0 115px;
+}
+
+.es-page .es-finale-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 50px;
+}
+
+.es-page .es-finale .es-label {
+    padding-top: 10px;
+}
+
+.es-page .es-finale h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 54px;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin: 0 0 28px;
+}
+
+.es-page .es-finale h2 span {
+    color: #F3F2EA;
+}
+
+.es-page .es-finale p:not(.es-label) {
+    max-width: 590px;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 0 0 26px;
+}
+
+.es-page .es-finale-button {
+    display: inline-block;
+    padding: 15px 22px;
+    background: #102D2B;
+    color: #F3F2EA;
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+}
+
+.es-page .es-finale-button:hover {
+    background: #315F54;
+}
+
+.es-page .es-credits {
+    padding: 25px 7%;
+    background-color: #F3F2EA;
+    color: #51685D;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.es-page .es-credits summary { cursor: pointer; }
+
+.hardware-chapter.es-page .hardware-footer,
+.hardware-chapter.es-page .footer-navigation,
+.hardware-chapter.es-page .footer-archive {
+    background-color: #F3F2EA;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 1050px) {
+    .es-page .es-hero h1 { font-size: 47px; }
+    .es-page .es-hero-grid { gap: 25px; }
+    .es-page .es-circuit-panel { min-height: 420px; }
+    .es-page .es-circuit-stage { min-height: 310px; }
+    .es-page .es-ring-one { width: 245px; height: 245px; }
+    .es-page .es-ring-two { width: 200px; height: 200px; }
+    .es-page .es-ring-three { width: 155px; height: 155px; }
+    .es-page .es-circuit-chip { width: 122px; height: 122px; }
+    .es-page .es-circuit-chip strong { font-size: 39px; }
+    .es-page .es-workbench { grid-template-columns: 255px 1fr; }
+    .es-page .es-device { padding: 18px 10px; }
+    .es-page .es-display-description { display: block; }
+    .es-page .es-display-description h3 { margin-bottom: 10px; }
+}
+
+@media (max-width: 750px) {
+    .es-page .es-shell { padding: 0 22px; }
+    .es-page .es-hero { padding: 60px 0; }
+    .es-page .es-hero-grid { grid-template-columns: 1fr; }
+    .es-page .es-hero h1 { font-size: 44px; }
+    .es-page .es-circuit-panel { margin-top: 30px; }
+    .es-page .es-lab { padding: 65px 0; }
+    .es-page .es-lab-heading { display: block; }
+    .es-page .es-lab-heading h2 { font-size: 39px; margin-bottom: 18px; }
+    .es-page .es-workbench { grid-template-columns: 1fr; }
+    .es-page .es-device-list { padding: 17px; }
+    .es-page .es-device { margin-bottom: 7px; }
+    .es-page .es-device-note { margin-top: 20px; }
+    .es-page .es-signal-grid { grid-template-columns: 1fr; }
+    .es-page .es-signal-grid > div { min-height: 0; }
+    .es-page .es-blueprint { padding: 65px 0; }
+    .es-page .es-blueprint-heading h2 { font-size: 33px; }
+    .es-page .es-blueprint-steps { grid-template-columns: 1fr; gap: 22px; }
+    .es-page .es-blueprint-step { min-height: 0; }
+    .es-page .es-blueprint-step:not(:last-child)::after { content: "↓"; top: auto; bottom: -29px; right: 50%; }
+    .es-page .es-display-photo { height: 270px; }
+    .es-page .es-finale { padding: 60px 0; }
+    .es-page .es-finale-grid { grid-template-columns: 1fr; gap: 25px; }
+    .es-page .es-finale h2 { font-size: 38px; }
+}
+
+@media (max-width: 420px) {
+    .es-page .es-hero h1 { font-size: 36px; }
+    .es-page .es-circuit-panel { padding: 10px; }
+    .es-page .es-circuit-top { font-size: 8px; }
+    .es-page .es-display-photo { height: 210px; }
+    .es-page .es-live-display { padding: 17px; }
+    .es-page .es-finale h2 { font-size: 32px; }
+}
