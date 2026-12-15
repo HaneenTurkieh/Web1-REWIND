@@ -16,3 +16,6 @@
   --font-body: "DM Sans", sans-serif;
   --font-label: "Space Mono", monospace;
 }
+body {
+    margin: 0;
+}
